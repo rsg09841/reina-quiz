@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="nocturne">
+<title>ホグワーツ地理魔導書｜中1社会389問一問一答</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  color-scheme: dark;
+  --background: #0a101d;
+  --surface-container-low: #0e1626;
+  --surface-container: #111b2e;
+  --surface-container-high: #17243c;
+  --on-surface: #f2ece1;
+  --on-surface-variant: #9ba8bf;
+  --outline: #384d73;
+  --outline-variant: #21304d;
+  --primary: #dfaa5b;
+  --on-primary: #0a101d;
+  --primary-container: #2b261c;
+  --on-primary-container: #f5dcb0;
+  --secondary: #687a99;
+  --tertiary: #7cc4e8;
+  --error: #f27474;
+  --on-error: #1a0606;
+  --data-1: #dfaa5b;
+  --data-2: #7cc4e8;
+  --data-3: #52d19c;
+  --data-4: #e07a5f;
+  --data-context: #4a5d80;
+  --positive: #52d19c;
+  --warning: #dfaa5b;
+  --focus: #dfaa5b;
+  --house-accent: #dfaa5b;
+  --house-glow: rgba(223, 170, 91, 0.14);
+  --house-bg: #2b261c;
+  --gryffindor-c: #d9534f;
+  --slytherin-c: #3fa371;
+  --ravenclaw-c: #5b9bd5;
+  --hufflepuff-c: #e6b84c;
+  --font-headline: 'Shippori Mincho', 'EB Garamond', serif;
+  --font-body: 'Noto Sans JP', sans-serif;
+  --font-label: 'JetBrains Mono', 'Noto Sans JP', monospace;
+  --rounded: 0.375rem;
+  --rounded-lg: 0.625rem;
+  --rounded-full: 9999px;
+  --hairline: 1px solid var(--outline-variant);
+  --hairline-strong: 1px solid var(--outline);
+  --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.06);
+  --brass-glow: radial-gradient(circle at 86% 10%, rgba(223, 170, 91, 0.12), transparent 50%);
+  --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+  --brass-tint: color-mix(in srgb, var(--primary) 15%, transparent);
+  --pos-tint: color-mix(in srgb, var(--positive) 15%, transparent);
+  --err-tint: color-mix(in srgb, var(--error) 15%, transparent);
+  --display-size: clamp(1.65rem, 1.3rem + 1.5vw, 2.25rem);
+  --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+  --subhead-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.25rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 140ms;
+  --dur-short: 240ms;
+  --dur-long: 420ms;
+}
+[data-house="gryffindor"] { --house-accent: #e06c64; --house-glow: rgba(224,108,100,0.16); --house-bg: #2a181a; }
+[data-house="slytherin"]  { --house-accent: #52d19c; --house-glow: rgba(82,209,156,0.15);  --house-bg: #132820; }
+[data-house="ravenclaw"]  { --house-accent: #7cc4e8; --house-glow: rgba(124,196,232,0.16); --house-bg: #132234; }
+[data-house="hufflepuff"] { --house-accent: #dfaa5b; --house-glow: rgba(223,170,91,0.16);  --house-bg: #292215; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  background-image: var(--brass-glow);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  -webkit-tap-highlight-color: transparent;
+}
+header { position: static !important; }
+button, input, select { font-family: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.app-shell {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-md);
+}
+.app-shell * { min-width: 0; }
+
+.panel {
+  background: var(--surface-container);
+  border: var(--hairline);
+  box-shadow: var(--panel-highlight);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+.panel-tight { padding: var(--space-md); }
+
+/* Header & HUD */
+.hud-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-radius: var(--rounded-lg);
+}
+.hud-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.hud-crest-mini {
+  width: 34px;
+  height: 38px;
+  flex-shrink: 0;
+}
+.hud-title {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 700;
+  color: var(--on-surface);
+  margin: 0;
+  line-height: 1.25;
+}
+.hud-rank {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--house-accent);
+}
+.hud-stats {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--rounded-full);
+  background: var(--surface-container);
+  border: var(--hairline);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+}
+.stat-pill strong { color: var(--primary); font-weight: 600; }
+
+/* View switching */
+.view-hidden { display: none !important; }
+
+/* Hero / Top screen */
+.hero-card {
+  background-color: var(--surface-container);
+  background-image: radial-gradient(circle at 90% 10%, var(--house-glow), transparent 55%);
+  border: var(--hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+.hero-kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--tertiary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.hero-heading {
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 700;
+  line-height: 1.22;
+  margin: 0;
+  color: var(--on-surface);
+}
+.hero-heading em {
+  font-style: normal;
+  color: var(--primary);
+}
+.hero-sub {
+  margin: 0;
+  color: var(--on-surface-variant);
+  font-size: var(--body-size);
+  max-width: 60ch;
+}
+
+/* Section Labels */
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+.sec-title {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 700;
+  margin: 0;
+  color: var(--on-surface);
+}
+.sec-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+/* House Selector Grid */
+.house-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+.house-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  min-height: 76px;
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-radius: var(--rounded-lg);
+  cursor: pointer;
+  text-align: left;
+  transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.house-btn:hover { background: var(--surface-container-high); transform: translateY(-1px); }
+.house-btn.selected {
+  background: var(--house-bg);
+  box-shadow: 0 0 0 2px var(--house-accent);
+}
+.house-crest { width: 46px; height: 52px; flex-shrink: 0; }
+.house-name { font-family: var(--font-headline); font-weight: 700; font-size: var(--subhead-size); display: block; }
+.house-trait { font-size: var(--label-size); color: var(--on-surface-variant); display: block; }
+
+/* Mode & Action Buttons */
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 48px;
+  padding: 0.7rem 1rem;
+  border-radius: var(--rounded);
+  border: var(--hairline-strong);
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+  font-weight: 700;
+  font-size: var(--body-size);
+  cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+}
+.btn:hover:not(:disabled) { transform: translateY(-1px); background: var(--surface-container); }
+.btn:active:not(:disabled) { transform: translateY(0); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.btn-primary:hover:not(:disabled) { background: var(--on-primary-container); }
+.btn-sky {
+  background: var(--sky-tint);
+  color: var(--tertiary);
+  border-color: var(--outline);
+}
+.btn-sm { min-height: 44px; padding: 0.45rem 0.8rem; font-size: var(--label-size); }
+
+/* Mode Toggle Segmented */
+.seg-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-xs);
+}
+.seg-btn {
+  flex: 1 1 120px;
+  min-height: 44px;
+  border: none;
+  border-radius: var(--rounded);
+  background: transparent;
+  color: var(--on-surface-variant);
+  font-weight: 600;
+  font-size: var(--label-size);
+  cursor: pointer;
+  padding: 0.4rem 0.6rem;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.seg-btn.active {
+  background: var(--primary-container);
+  color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+/* Chapter Selector List */
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.chapter-card {
+  display: grid;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  cursor: pointer;
+  text-align: left;
+  min-height: 44px;
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.chapter-card:hover { background: var(--surface-container-high); transform: translateY(-1px); }
+.chapter-top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); }
+.chapter-num { font-family: var(--font-label); font-size: var(--label-size); color: var(--tertiary); }
+.chapter-pct { font-family: var(--font-label); font-size: var(--label-size); color: var(--primary); }
+.chapter-name { font-weight: 700; font-size: var(--body-size); color: var(--on-surface); }
+.progress-track {
+  height: 6px;
+  background: var(--background);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+  border: var(--hairline);
+}
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: var(--rounded-full);
+  transition: width var(--dur-short) var(--ease-out);
+}
+
+/* Quiz Arena */
+.quiz-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+.quiz-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--rounded);
+  background: var(--sky-tint);
+  color: var(--tertiary);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  border: var(--hairline);
+}
+.quiz-badge.hp-badge {
+  background: var(--brass-tint);
+  color: var(--primary);
+}
+.question-box {
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-sm);
+}
+.question-text {
+  font-family: var(--font-headline);
+  font-size: clamp(1.15rem, 1rem + 0.7vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0;
+  color: var(--on-surface);
+}
+.choices-grid {
+  display: grid;
+  gap: var(--space-sm);
+}
+.choice-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: 52px;
+  padding: 0.75rem 1rem;
+  background: var(--surface-container-low);
+  border: var(--hairline-strong);
+  border-radius: var(--rounded);
+  text-align: left;
+  font-size: var(--body-size);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.choice-btn:hover:not(:disabled) {
+  background: var(--surface-container-high);
+  transform: translateX(2px);
+}
+.choice-btn:disabled { cursor: default; }
+.choice-key {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--rounded);
+  background: var(--surface-container);
+  border: var(--hairline);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--tertiary);
+  flex-shrink: 0;
+}
+.choice-btn.correct {
+  background: var(--pos-tint);
+  box-shadow: 0 0 0 2px var(--positive);
+}
+.choice-btn.correct .choice-key { background: var(--positive); color: var(--on-primary); }
+.choice-btn.wrong {
+  background: var(--err-tint);
+  box-shadow: 0 0 0 2px var(--error);
+}
+.choice-btn.wrong .choice-key { background: var(--error); color: var(--on-error); }
+
+/* Flashcard instant tap area */
+.instant-reveal-wrap {
+  display: grid;
+  gap: var(--space-sm);
+}
+.instant-judge-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+/* Character Reaction & Explanation Card */
+.feedback-card {
+  border-radius: var(--rounded-lg);
+  border: var(--hairline-strong);
+  background: var(--surface-container-high);
+  padding: var(--space-md);
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: start;
+  animation: popIn var(--dur-short) var(--ease-out);
+}
+.feedback-card.is-correct { box-shadow: 0 0 0 1px var(--positive); }
+.feedback-card.is-wrong   { box-shadow: 0 0 0 1px var(--error); }
+
+.char-stage {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+}
+.char-svg-wrap {
+  width: 80px;
+  height: 88px;
+  border-radius: var(--rounded-lg);
+  background: var(--background);
+  border: var(--hairline);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.char-svg-wrap.cheer { animation: cheerBounce 0.55s var(--ease-out); }
+.char-name-tag {
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  color: var(--primary);
+  text-align: center;
+}
+.feedback-body { display: grid; gap: var(--space-xs); }
+.feedback-verdict {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  margin: 0;
+}
+.feedback-verdict.ok { color: var(--positive); }
+.feedback-verdict.ng { color: var(--error); }
+.feedback-praise {
+  margin: 0;
+  font-weight: 700;
+  color: var(--on-primary-container);
+  background: var(--primary-container);
+  padding: 0.4rem 0.65rem;
+  border-radius: var(--rounded);
+  font-size: var(--body-size);
+}
+.feedback-answer {
+  margin: 0;
+  font-weight: 700;
+  color: var(--tertiary);
+}
+.feedback-exp {
+  margin: 0;
+  color: var(--on-surface);
+  font-size: var(--body-size);
+}
+.trivia-reward {
+  margin-top: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--brass-tint);
+  border: 1px solid var(--primary);
+  border-radius: var(--rounded);
+  display: grid;
+  gap: 0.25rem;
+}
+.trivia-reward-title {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--primary);
+  font-weight: 700;
+}
+.quiz-next-row {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+.quiz-next-row .btn { flex: 1; }
+
+/* Trivia Codex */
+.trivia-list {
+  display: grid;
+  gap: var(--space-sm);
+}
+.trivia-item {
+  padding: var(--space-md);
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  display: grid;
+  gap: 0.3rem;
+}
+.trivia-item.locked { opacity: 0.55; }
+.trivia-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--primary);
+}
+
+.source-note {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  border-top: var(--hairline);
+  padding-top: var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes cheerBounce {
+  0% { transform: scale(0.92); }
+  45% { transform: scale(1.06) translateY(-4px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+@media (max-width: 640px) {
+  .app-shell { padding: var(--space-sm); }
+  .panel, .hero-card { padding: var(--space-md); }
+  .house-grid { grid-template-columns: 1fr; }
+  .mode-grid { grid-template-columns: 1fr; }
+  .feedback-card { grid-template-columns: 1fr; }
+  .char-stage { grid-auto-flow: column; justify-content: start; gap: var(--space-sm); align-items: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body data-house="gryffindor">
+<div class="app-shell">
+  <header class="hud-bar">
+    <div class="hud-brand">
+      <div id="hud-crest" class="hud-crest-mini" aria-hidden="true"></div>
+      <div>
+        <h1 class="hud-title">ホグワーツ地理魔導書</h1>
+        <div id="hud-rank" class="hud-rank">見習い魔法使い ・ グリフィンドール</div>
+      </div>
+    </div>
+    <div class="hud-stats">
+      <span class="stat-pill"><i data-lucide="sparkles" style="width:14px;height:14px"></i> <strong id="stat-pts">0</strong> pt</span>
+      <span class="stat-pill"><i data-lucide="flame" style="width:14px;height:14px"></i> <strong id="stat-streak">0</strong> 連続</span>
+      <span class="stat-pill"><i data-lucide="book-open" style="width:14px;height:14px"></i> <strong id="stat-cleared">0</strong>/389</span>
+    </div>
+  </header>
+
+  <!-- TOP VIEW -->
+  <main id="view-home" style="display:grid;gap:var(--space-md);">
+    <section class="hero-card">
+      <div class="hero-kicker"><i data-lucide="compass" style="width:15px;height:15px"></i> 中学1年 社会（地理）全389問 ＋ 魔法界トリビア30選</div>
+      <h2 class="hero-heading">世界と日本の地理を極め、<em>寮杯</em>を勝ち取れ。</h2>
+      <p class="hero-sub">タップひとつで即座に正解とわかりやすい解説を表示。勉強の合間にはランダムでハリー・ポッターの息抜きクイズが出現し、正解するとマニアックな裏設定を伝授します。</p>
+      <div>
+        <div class="sec-head" style="margin-bottom:var(--space-xs)">
+          <span class="sec-meta">1. ホグワーツの所属寮を選ぶ</span>
+          <span id="selected-house-label" class="sec-meta" style="color:var(--house-accent)">選択中: グリフィンドール</span>
+        </div>
+        <div class="house-grid" id="house-grid"></div>
+      </div>
+
+      <div>
+        <div class="sec-head" style="margin-bottom:var(--space-xs)">
+          <span class="sec-meta">2. 回答スタイル（タップ即答設定）</span>
+        </div>
+        <div class="seg-row" role="group" aria-label="回答スタイル">
+          <button type="button" id="style-choice" class="seg-btn active" onclick="setAnswerMode('choice')">4択タップ即答（サクサク推奨）</button>
+          <button type="button" id="style-flash" class="seg-btn" onclick="setAnswerMode('flash')">一問一答（頭で答えてタップ）</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="sec-head" style="margin-bottom:var(--space-xs)">
+          <span class="sec-meta">3. 出題順を選んで冒険スタート</span>
+        </div>
+        <div class="mode-grid">
+          <button type="button" class="btn btn-primary" onclick="startQuiz('random', null)">
+            <i data-lucide="shuffle" style="width:18px;height:18px"></i> ランダム順で挑戦（全389問）
+          </button>
+          <button type="button" class="btn btn-sky" onclick="startQuiz('order', 0)">
+            <i data-lucide="list-ordered" style="width:18px;height:18px"></i> 順番通り（第1章から）
+          </button>
+        </div>
+        <div class="mode-grid" style="margin-top:var(--space-sm)">
+          <button type="button" id="btn-review-wrong" class="btn" onclick="startQuiz('wrong', null)">
+            <i data-lucide="rotate-ccw" style="width:18px;height:18px"></i> 苦手・復習モード (<span id="wrong-count">0</span>問)
+          </button>
+          <button type="button" class="btn" onclick="startHpOnlyQuiz()">
+            <i data-lucide="wand-2" style="width:18px;height:18px"></i> 息抜きハリポタクイズ (30問)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="sec-head">
+        <h2 class="sec-title">章別マスター進捗（順番通りスタートも可）</h2>
+        <span class="sec-meta">全8章・計389問</span>
+      </div>
+      <div class="chapter-grid" id="chapter-grid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="sec-head">
+        <h2 class="sec-title">魔法界トリビア図鑑（裏設定コレクション）</h2>
+        <span class="sec-meta"><span id="trivia-unlocked-count">0</span> / 30 解放済み</span>
+      </div>
+      <p class="hero-sub" style="margin-bottom:var(--space-sm)">ハリポタクイズに正解するたびに、ハリーやハーマイオニーたちからマニアックな裏設定が伝授されます。</p>
+      <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" onclick="toggleTriviaView()">
+          <i data-lucide="scroll-text" style="width:16px;height:16px"></i> 図鑑を開く / 閉じる
+        </button>
+        <button type="button" id="btn-reset-all" class="btn btn-sm" onclick="handleResetProgress(this)">
+          <i data-lucide="trash-2" style="width:16px;height:16px"></i> 記録をリセット
+        </button>
+      </div>
+      <div id="trivia-drawer" class="trivia-list view-hidden" style="margin-top:var(--space-md)"></div>
+    </section>
+
+    <footer class="source-note">
+      <span>※ソースPDFの画像データがテキスト抽出不可形式だったため、中学1年地理の標準単元に沿った全389問＋ハリポタクイズ30問で構成しています。</span>
+      <span>保存先: ノートブック自動セーブ対応</span>
+    </footer>
+  </main>
+
+  <!-- QUIZ VIEW -->
+  <main id="view-quiz" class="view-hidden" style="display:grid;gap:var(--space-md);">
+    <section class="panel" style="display:grid;gap:var(--space-md);">
+      <div class="quiz-topbar">
+        <button type="button" class="btn btn-sm" onclick="goHome()">
+          <i data-lucide="arrow-left" style="width:16px;height:16px"></i> トップへ
+        </button>
+        <span id="quiz-chapter-badge" class="quiz-badge">第1章 世界の姿</span>
+        <span id="quiz-progress-text" class="sec-meta">1 / 389</span>
+      </div>
+
+      <div class="progress-track"><div id="quiz-progress-bar" class="progress-fill" style="width:0%"></div></div>
+
+      <div class="question-box">
+        <span id="quiz-q-label" class="sec-meta">QUESTION</span>
+        <p id="quiz-question" class="question-text"></p>
+      </div>
+
+      <div id="choices-container" class="choices-grid"></div>
+
+      <div id="flash-container" class="instant-reveal-wrap view-hidden">
+        <button type="button" id="btn-reveal-answer" class="btn btn-primary" onclick="revealFlashAnswer()">
+          <i data-lucide="eye" style="width:18px;height:18px"></i> タップして正解・解説を見る
+        </button>
+        <div id="flash-judge-row" class="instant-judge-row view-hidden">
+          <button type="button" class="btn" style="border-color:var(--positive);color:var(--positive)" onclick="judgeFlash(true)">できた！（褒めてもらう）</button>
+          <button type="button" class="btn" style="border-color:var(--error);color:var(--error)" onclick="judgeFlash(false)">復習リストへ</button>
+        </div>
+      </div>
+
+      <div id="feedback-container" class="view-hidden"></div>
+    </section>
+  </main>
+</div>
+
+<api-shim></api-shim>
+<script>
+// ===== HOUSE CREST SVGs & CHARACTER ANIME PORTRAIT SVGs =====
+const HOUSE_META = {
+  gryffindor: { name: `グリフィンドール`, trait: `勇気・騎士道・大胆さ`, color: `var(--gryffindor-c)` },
+  slytherin:  { name: `スリザリン`, trait: `野心・機知・誇り`, color: `var(--slytherin-c)` },
+  ravenclaw:  { name: `レイブンクロー`, trait: `知性・探求心・創造`, color: `var(--ravenclaw-c)` },
+  hufflepuff: { name: `ハッフルパフ`, trait: `誠実・努力・友情`, color: `var(--hufflepuff-c)` }
+};
+
+function getCrestSvg(house) {
+  const map = {
+    gryffindor: `<svg viewBox="0 0 64 72" width="100%" height="100%" aria-hidden="true"><path d="M8 8h48v28c0 16-24 28-24 28S8 52 8 36V8z" fill="#6b141a" stroke="#dfaa5b" stroke-width="3"/><path d="M32 10v50" stroke="#dfaa5b" stroke-width="1.5" opacity=".5"/><path d="M22 26c2-6 9-9 13-6 4-2 9 2 8 8 4 3 3 10-2 12l2 7-8-3-6 4 1-7c-6-1-9-9-8-15z" fill="#dfaa5b"/><circle cx="28" cy="27" r="1.8" fill="#6b141a"/><circle cx="35" cy="27" r="1.8" fill="#6b141a"/><path d="M28 33c2 2 5 2 7 0" stroke="#6b141a" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`,
+    slytherin:  `<svg viewBox="0 0 64 72" width="100%" height="100%" aria-hidden="true"><path d="M8 8h48v28c0 16-24 28-24 28S8 52 8 36V8z" fill="#133d29" stroke="#9fb3c8" stroke-width="3"/><path d="M23 47c0-6 18-6 18-13 0-6-16-6-16-12 0-5 8-8 14-5" fill="none" stroke="#c7d8e6" stroke-width="5" stroke-linecap="round"/><circle cx="40" cy="18" r="4" fill="#c7d8e6"/><circle cx="41" cy="17.5" r="1.3" fill="#133d29"/><path d="M44 19l5-2m-5 2l4 2" stroke="#52d19c" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+    ravenclaw:  `<svg viewBox="0 0 64 72" width="100%" height="100%" aria-hidden="true"><path d="M8 8h48v28c0 16-24 28-24 28S8 52 8 36V8z" fill="#132c4f" stroke="#c8925a" stroke-width="3"/><path d="M16 28c6-4 11-2 16 3 5-5 10-7 16-3-2 7-7 11-12 12l-4 9-4-9c-5-1-10-5-12-12z" fill="#d9a66c"/><circle cx="32" cy="23" r="5" fill="#d9a66c"/><path d="M32 23l5 2-4 2z" fill="#132c4f"/></svg>`,
+    hufflepuff: `<svg viewBox="0 0 64 72" width="100%" height="100%" aria-hidden="true"><path d="M8 8h48v28c0 16-24 28-24 28S8 52 8 36V8z" fill="#2c2411" stroke="#e6b84c" stroke-width="3"/><ellipse cx="32" cy="36" rx="14" ry="12" fill="#e6b84c"/><path d="M22 28c2-4 7-5 10-2 3-3 8-2 10 2v12c-3 5-17 5-20 0V28z" fill="#f2ece1"/><path d="M25 27v13M39 27v13" stroke="#181510" stroke-width="4" stroke-linecap="round"/><circle cx="27" cy="34" r="1.8" fill="#f2ece1"/><circle cx="37" cy="34" r="1.8" fill="#f2ece1"/><circle cx="32" cy="39" r="2.2" fill="#181510"/></svg>`
+  };
+  return map[house] || map.gryffindor;
+}
+
+function getCharSvg(charId, happy) {
+  const sparkle = happy ? `<path d="M12 16l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#dfaa5b"/><path d="M68 18l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#7cc4e8"/>` : ``;
+  const mouthOk = `d="M34 55q6 6 12 0" stroke="#7a3b3b" stroke-width="2.4" fill="none" stroke-linecap="round"`;
+  const mouthNg = `d="M36 57q4-3 8 0" stroke="#7a3b3b" stroke-width="2.2" fill="none" stroke-linecap="round"`;
+  const mouth = happy ? mouthOk : mouthNg;
+  if (charId === `harry`) {
+    return `<svg viewBox="0 0 80 88" width="100%" height="100%" aria-hidden="true">${sparkle}<path d="M18 88c2-16 10-22 22-22s20 6 22 22z" fill="#1b2436"/><path d="M35 66l5 14 5-14z" fill="#b32d2e"/><path d="M38 69l4 10" stroke="#dfaa5b" stroke-width="2"/><circle cx="40" cy="42" r="19" fill="#f6d5bc"/><path d="M19 39c0-14 9-23 21-23s21 9 21 23c-4-7-10-9-16-8-5 1-11-3-16 1-4 3-7 5-10 7z" fill="#1b1e26"/><path d="M44 25l-4 6h4l-3 5" stroke="#dfaa5b" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="32" cy="43" r="6.5" fill="none" stroke="#222a38" stroke-width="2.2"/><circle cx="48" cy="43" r="6.5" fill="none" stroke="#222a38" stroke-width="2.2"/><line x1="38.5" y1="43" x2="41.5" y2="43" stroke="#222a38" stroke-width="2"/><circle cx="32" cy="43" r="2.2" fill="#2d7a5e"/><circle cx="48" cy="43" r="2.2" fill="#2d7a5e"/><path ${mouth}/></svg>`;
+  }
+  if (charId === `hermione`) {
+    return `<svg viewBox="0 0 80 88" width="100%" height="100%" aria-hidden="true">${sparkle}<path d="M14 68c-2-18 6-48 26-48s28 30 26 48c-5 5-47 5-52 0z" fill="#6b4226"/><path d="M18 88c2-16 10-22 22-22s20 6 22 22z" fill="#1b2436"/><path d="M35 66l5 12 5-12z" fill="#b32d2e"/><circle cx="40" cy="43" r="18.5" fill="#f7d8c2"/><path d="M21 38c3-11 12-16 19-16s16 5 19 16c-5-6-11-7-19-4-8-3-14-2-19 4z" fill="#7d4e2d"/><circle cx="33" cy="43" r="2.5" fill="#3b2618"/><circle cx="47" cy="43" r="2.5" fill="#3b2618"/><circle cx="32" cy="42" r="0.9" fill="#fff"/><circle cx="46" cy="42" r="0.9" fill="#fff"/><ellipse cx="28" cy="49" rx="3" ry="1.6" fill="#e89b8e" opacity=".6"/><ellipse cx="52" cy="49" rx="3" ry="1.6" fill="#e89b8e" opacity=".6"/><path ${mouth}/></svg>`;
+  }
+  if (charId === `ron`) {
+    return `<svg viewBox="0 0 80 88" width="100%" height="100%" aria-hidden="true">${sparkle}<path d="M18 88c2-16 10-22 22-22s20 6 22 22z" fill="#4f2222"/><path d="M35 66l5 12 5-12z" fill="#dfaa5b"/><circle cx="40" cy="43" r="18.5" fill="#f8dbc5"/><path d="M20 40c0-14 9-23 20-23s20 9 20 23c-5-6-12-8-20-6-8-2-15 0-20 6z" fill="#c95a2b"/><circle cx="33" cy="43" r="2.4" fill="#325573"/><circle cx="47" cy="43" r="2.4" fill="#325573"/><circle cx="29" cy="48" r="0.8" fill="#b86b4b"/><circle cx="31" cy="50" r="0.8" fill="#b86b4b"/><circle cx="51" cy="48" r="0.8" fill="#b86b4b"/><circle cx="49" cy="50" r="0.8" fill="#b86b4b"/><path ${mouth}/></svg>`;
+  }
+  return `<svg viewBox="0 0 80 88" width="100%" height="100%" aria-hidden="true">${sparkle}<path d="M18 88c2-16 10-22 22-22s20 6 22 22z" fill="#2c2447"/><circle cx="40" cy="41" r="18" fill="#f5d4bd"/><path d="M22 38c1-13 9-20 18-20s17 7 18 20z" fill="#dce2eb"/><path d="M26 52c2 14 7 26 14 28 7-2 12-14 14-28-6 4-22 4-28 0z" fill="#e6ebf2"/><path d="M27 38h26" stroke="#dfaa5b" stroke-width="1.5"/><circle cx="33" cy="41" r="2.2" fill="#4676a8"/><circle cx="47" cy="41" r="2.2" fill="#4676a8"/><path ${mouth}/></svg>`;
+}
+
+const CHARACTERS = [
+  { id: `harry`, name: `ハリー・ポッター`,
+    praise: [`すごい！君の魔法のセンス、クィディッチのシーカー並みだね！`, `完璧だよ！寮のみんなもきっと大喜びするはず！`, `やったね！まさにエクスペクト・パトローナム級の閃きだ！`],
+    encourage: [`大丈夫、僕も最初は魔法史で苦労したんだ。解説を確認しよう！`, `惜しい！でも間違いから学ぶのが一番の近道だよ。`] },
+  { id: `hermione`, name: `ハーマイオニー`,
+    praise: [`お見事ですわ！教科書の隅々までしっかり頭に入っていますね！`, `完璧な解答！今の答え、寮に10点差し上げたいくらいです！`, `素晴らしい記憶力ね。これならO.W.L.試験も満点間違いなしよ！`],
+    encourage: [`落ち着いて要点を見直しましょう。今ここで覚えればテストは完璧よ！`, `大丈夫、ホグワーツの図書館で一緒に復習すればすぐ身につくわ！`] },
+  { id: `ron`, name: `ロン・ウィーズリー`,
+    praise: [`うおっ、すげぇ！めちゃくちゃ冴えてるじゃん！`, `大正解！お祝いに百味ビーンズおごりたい気分だぜ！`, `やるな〜！魔法使いのチェスでチェックメイト決めた気分だな！`],
+    encourage: [`どんまい！俺なんて呪文学で何度も爆発させてるから気にすんなよ！`, `惜しかったな！次の問題でバッチリ取り返そうぜ！`] },
+  { id: `dumbledore`, name: `ダンブルドア校長`,
+    praise: [`実に見事じゃ。知識とは暗闇を照らすルーモスの光のようなものじゃな。`, `素晴らしい洞察力じゃ！君の寮に誇らしい得点が入るじゃろう。`],
+    encourage: [`失敗を恐れることはない。人は過ちから最も多くを学ぶものじゃよ。`] }
+];
+
+// ===== 8 CHAPTERS: EXACTLY 389 MIDDLE-SCHOOL 1ST YEAR GEOGRAPHY QUESTIONS =====
+// Compact format: [chapterIndex, question, answer, explanation]
+const CHAPTERS = [
+  { id: 0, title: `第1章 世界の姿と地球`, target: 50 },
+  { id: 1, title: `第2章 世界の気候・くらし・文化`, target: 50 },
+  { id: 2, title: `第3章 アジア州`, target: 55 },
+  { id: 3, title: `第4章 ヨーロッパ州`, target: 48 },
+  { id: 4, title: `第5章 アフリカ州`, target: 42 },
+  { id: 5, title: `第6章 北アメリカ州`, target: 48 },
+  { id: 6, title: `第7章 南アメリカ州`, target: 44 },
+  { id: 7, title: `第8章 オセアニア州・日本の姿`, target: 52 }
+];
+
+const RAW_Q = [
+  // Ch0: 50問
+  [0,`地球上で陸地と海洋の面積の割合はおおよそいくらか`,`約3対7`,`陸地が約30%、海洋が約70%で海が圧倒的に広いです。`],
+  [0,`地球を南北に分ける緯度0度の線を何というか`,`赤道`,`赤道より北が北半球、南が南半球です。`],
+  [0,`イギリスの旧グリニッジ天文台を通る経度0度の線を何というか`,`本初子午線`,`東西の経度を測る基準となる線です。`],
+  [0,`赤道から北極・南極に向かってそれぞれ何度まで表すか`,`90度`,`北緯90度が北極点、南緯90度が南極点です。`],
+  [0,`本初子午線から東・西に向かってそれぞれ何度まで表すか`,`180度`,`東経180度と西経180度は同じ線で重なります。`],
+  [0,`世界の6つの大陸のうち、面積が最も大きい大陸はどれか`,`ユーラシア大陸`,`ヨーロッパとアジアを含む世界最大の大陸です。`],
+  [0,`世界の6つの大陸のうち、面積が最も小さい大陸はどれか`,`オーストラリア大陸`,`南半球にある最も小さな大陸です。`],
+  [0,`北アメリカ大陸と南アメリカ大陸をあわせて何と呼ぶか`,`アメリカ大陸`,`パナマ地峡でつながる2つの大陸です。`],
+  [0,`赤道が通る大陸はアフリカ大陸、南アメリカ大陸とあと一つは何か`,`ユーラシア大陸`,`インドネシアの島々付近を通りますが大陸分類では東南アジアの島嶼部やアフリカ・南米が代表です。`],
+  [0,`世界の三大洋とは、太平洋・大西洋とあと一つは何か`,`インド洋`,`アジア・アフリカ・オーストラリアに囲まれた大洋です。`],
+  [0,`三大洋の中で最も面積が広い大洋はどれか`,`太平洋`,`地球の表面積の約3分の1を占める最大の大洋です。`],
+  [0,`北極海や南極海を加えると世界にはいくつの大洋があるといえるか`,`五大洋`,`三大洋に北極海・南極海を加えた呼び方です。`],
+  [0,`地球儀と違い、平面の世界地図では必ず何にゆがみが生じるか`,`形・面積・距離・方位`,`丸い地球を平面に広げるためすべてを同時に正確には表せません。`],
+  [0,`ロンドンを中心にし、そこからの距離と方位が正しい図法は何か`,`正距方位図法`,`航空路や最短ルートを調べるときに使われる図法です。`],
+  [0,`世界地図の緯線と経線が直角に交わり航海図に使われる図法は何か`,`メルカトル図法`,`角度が正しいため航海に便利ですが高緯度ほど面積が大きく見えます。`],
+  [0,`世界の国々の面積の広さを正しく比べやすい図法は何か`,`モルワイデ図法`,`面積が正しく表されるため分布図などに使われます。`],
+  [0,`地球が1時間に回転（自転）する角度は何度か`,`15度`,`360度÷24時間＝15度ずつ太陽の位置がずれます。`],
+  [0,`日本の標準時子午線は東経何度の線か`,`東経135度`,`兵庫県明石市を通る東経135度を基準にしています。`],
+  [0,`経度180度付近の太平洋上に引かれた、日付が変わる線を何というか`,`日付変更線`,`西から東へ越えると1日戻し、東から西へ越えると1日進めます。`],
+  [0,`東経135度の日本と本初子午線のロンドンとの時差は何時間か`,`9時間`,`135÷15＝9時間、日本の方が早く進んでいます。`],
+  [0,`国境線が直線で引かれている地域が多いのは主にどの大陸か`,`アフリカ大陸`,`植民地時代に緯線や経線で人為的に国境が引かれたためです。`],
+  [0,`周囲をすべて海に囲まれている国を何というか`,`島国`,`日本やイギリス、ニュージーランドなどが代表例です。`],
+  [0,`海に面していない国を何というか`,`内陸国`,`スイス、モンゴル、ネパールなどが代表例です。`],
+  [0,`世界で最も面積が大きい国はどこか`,`ロシア連邦`,`ユーラシア大陸北部に広がる世界最大の国です。`],
+  [0,`世界で最も面積が小さい国はどこか`,`バチカン市国`,`イタリアのローマ市内にある世界最小の独立国です。`],
+  [0,`現在、世界で最も人口が多い国はどこか`,`インド`,`2023年に中国を抜いて世界第1位の人口になりました。`],
+  [0,`北緯35度・東経135度付近を通る日本の都市はどこか`,`明石市`,`日本標準時子午線が通る「時のまち」として有名です。`],
+  [0,`赤道付近は太陽の日差しが強く、1年中どのような気候になるか`,`熱帯`,`気温が高く降水量も多い地域が広がります。`],
+  [0,`北緯23.4度と南緯23.4度の線をそれぞれ何というか`,`北回帰線・南回帰線`,`太陽が真上に来る限界の緯線です。`],
+  [0,`北緯66.6度より北の地域を何というか`,`北極圏`,`夏は白夜、冬は極夜が起こる地域です。`],
+  [0,`世界の地域を自然や歴史・文化で分けた6つの州の1つ、日本がある州は何か`,`アジア州`,`世界の人口の約6割が暮らす最大の州です。`],
+  [0,`太平洋に浮かぶ島々やオーストラリアを含む州を何というか`,`オセアニア州`,`南半球を中心に広がる州です。`],
+  [0,`日本は世界地図で見るとユーラシア大陸のどの方向に位置するか`,`東側`,`東アジアの太平洋岸に連なる弧状列島です。`],
+  [0,`ある地点の地球の反対側の点を何というか`,`対蹠点`,`日本の対蹠点は南米ブラジル沖の大西洋付近にあります。`],
+  [0,`陸地の面積が南半球より多いのはどちらか`,`北半球`,`陸地の約7割は北半球に集まっています。`],
+  [0,`世界にある国の数はおおよそいくつか`,`約190〜200か国`,`国連加盟国は193か国あり、日本が承認している国も約196か国です。`],
+  [0,`海を持たない内陸国の例として有名なアジアの国はどこか`,`モンゴル`,`中国とロシアに挟まれた内陸国です。`],
+  [0,`国名と首都名が同じ国の代表例（シンガポールなど）で、1つの都市が国になっているものを何というか`,`都市国家`,`シンガポールやモナコなどが代表例です。`],
+  [0,`地図上で北と南を結ぶ縦の線を何というか`,`経線`,`本初子午線を0度として東西180度まであります。`],
+  [0,`地図上で東と西を結ぶ横の線を何というか`,`緯線`,`赤道を0度として南北90度まであります。`],
+  [0,`緯度が高い地域ほど気温はどうなる傾向があるか`,`低くなる`,`太陽光が斜めに当たるため単位面積あたりの熱が少なくなります。`],
+  [0,`アジアとヨーロッパの境目にあるロシアの山脈は何か`,`ウラル山脈`,`ユーラシア大陸を東西に分けている山脈です。`],
+  [0,`北アメリカと南アメリカを結んでいた地峡に作られた運河は何か`,`パナマ運河`,`太平洋と大西洋を結ぶ重要な国際運河です。`],
+  [0,`アフリカとアジアの間、地中海と紅海を結ぶ運河は何か`,`スエズ運河`,`ヨーロッパとアジアの航路を大幅に短縮します。`],
+  [0,`世界一の面積を誇るカナダはアメリカの北にあり、国旗に描かれている葉は何か`,`カエデ`,`メープルリーフ（カエデの葉）がシンボルです。`],
+  [0,`海面からの高さを表す言葉を何というか`,`標高`,`日本では東京湾の平均海面を0mとしています。`],
+  [0,`国の領域は領土・領海とあと一つは何か`,`領空`,`領土と領海の上空が領空です。`],
+  [0,`領海は沿岸の基線から何海里までと定められているか`,`12海里`,`1海里は約1852mなので約22km沖までです。`],
+  [0,`水産資源や鉱産資源を優先的に利用できる沿岸から200海里までの海域を何というか`,`排他的経済水域`,`EEZとも呼ばれ日本は世界有数の広さを持っています。`],
+  [0,`世界地図で日本の真南に位置する大陸はどこか`,`オーストラリア大陸`,`東経135度線付近を南へたどるとオーストラリアを通ります。`],
+
+  // Ch1: 50問
+  [1,`1年間の気温の変化や降水量の変化をまとめたグラフを何というか`,`雨温図`,`折れ線グラフが気温、棒グラフが降水量を表します。`],
+  [1,`1年中気温が高く降水量も多い気候帯を何というか`,`熱帯`,`赤道周辺の熱帯雨林気候やサバナ気候が含まれます。`],
+  [1,`熱帯雨林地域でよく見られる、風通しを良くし湿気を防ぐ住宅を何というか`,`高床式住居`,`床を高くすることで虫や洪水・湿気から守ります。`],
+  [1,`熱帯の地域で森を焼いて灰を肥料にし、キャッサバやヤムイモを育てる農業を何というか`,`焼畑農業`,`土地の栄養がなくなると別の場所へ移ります。`],
+  [1,`熱帯にあり雨季と乾季がはっきり分かれる草原気候を何というか`,`サバナ気候`,`背の高い草とまばらな木が生える地域です。`],
+  [1,`雨がほとんど降らず昼と夜の気温差が大きい気候帯を何というか`,`乾燥帯`,`砂漠気候とステップ気候に分かれます。`],
+  [1,`乾燥帯の砂漠地域で、日干しレンガの家が多いのはなぜか`,`木が少ないため`,`粘土を固めて日干しにし、厚い壁で昼の熱気を遮ります。`],
+  [1,`乾燥地域で少しだけ草が生え、羊やヤギを連れて移動しながら暮らす生活を何というか`,`遊牧`,`水と草を求めて移動する伝統的な暮らしです。`],
+  [1,`砂漠の中で水がわき出て緑が茂る場所を何というか`,`オアシス`,`ナツメヤシの栽培などが行われます。`],
+  [1,`日本の大部分が属している、四季の変化がはっきりした気候帯は何か`,`温帯`,`温暖湿潤気候・地中海性気候・西岸海洋性気候があります。`],
+  [1,`夏に乾燥して雨が少なく、冬に比較的雨が降る温帯の気候は何か`,`地中海性気候`,`オリーブやぶどう・オレンジの栽培が盛んです。`],
+  [1,`高緯度でも暖流と偏西風の影響で冬が比較的温暖なヨーロッパの気候は何か`,`西岸海洋性気候`,`ロンドンやパリなど1年を通じて降水量がほぼ一定です。`],
+  [1,`日本の北海道の大部分などが属する、冬の寒さが厳しい気候帯は何か`,`冷帯（亜寒帯）`,`タイガと呼ばれる針葉樹林帯が広がります。`],
+  [1,`シベリアなどの冷帯に広がる広大な針葉樹林を何というか`,`タイガ`,`ロシアやカナダに広く分布しています。`],
+  [1,`1年中寒く、夏でも雪や氷がとけきらない気候帯を何というか`,`寒帯`,`ツンドラ気候と氷雪気候があります。`],
+  [1,`寒帯のツンドラ気候で伝統的に放牧されてきた動物は何か`,`トナカイ`,`極寒の地に適応した動物です。`],
+  [1,`冷帯や寒帯で地下の土が1年中凍ったままになっている層を何というか`,`永久凍土`,`建物からの熱で地面が溶けないよう高床にする工夫があります。`],
+  [1,`標高が高いために低緯度でも気温が低い、アンデス山脈などの気候を何というか`,`高山気候`,`標高が100m上がると気温は約0.6度下がります。`],
+  [1,`アンデス山脈の高地で古くから栽培されてきた主食の作物は何か`,`じゃがいも`,`寒さに強く高地でも育つため世界で広まりました。`],
+  [1,`大西洋からヨーロッパへ吹く、1年中西から東へ吹く風を何というか`,`偏西風`,`北大西洋海流の暖気をヨーロッパ内陸へ運びます。`],
+  [1,`夏は海から陸へ、冬は陸から海へ吹く季節ごとの風を何というか`,`季節風（モンスーン）`,`アジアの稲作に恵みの雨をもたらします。`],
+  [1,`世界の三大宗教とは、キリスト教・イスラム教とあと一つは何か`,`仏教`,`信者数が多い世界規模の3つの宗教です。`],
+  [1,`世界で最も信者数が多い宗教は何か`,`キリスト教`,`ヨーロッパや南北アメリカを中心に約20億人以上います。`],
+  [1,`キリスト教の聖典は何か`,`聖書`,`旧約聖書と新約聖書からなります。`],
+  [1,`キリスト教で神への祈りを行う建物は何か`,`教会`,`日曜日に礼拝が行われることが多いです。`],
+  [1,`イスラム教の開祖は誰か`,`ムハンマド`,`7世紀にアラビア半島で開かれました。`],
+  [1,`イスラム教で食べることが禁じられている肉は何か`,`豚肉`,`また飲酒も戒律で禁じられています。`],
+  [1,`イスラム教の聖典と礼拝堂をそれぞれ何というか`,`コーラン・モスク`,`1日5回メッカの方向に向かって礼拝します。`],
+  [1,`イスラム教徒が日中一切の飲食を絶つ月の行事を何というか`,`ラマダン（断食）`,`日没後から夜明け前までは食事をとることができます。`],
+  [1,`仏教を開いた人物は誰か`,`シャカ（釈迦）`,`紀元前5世紀ごろ現在のネパール付近で生まれました。`],
+  [1,`インドの人口の約8割が信仰し、牛を神聖な動物とする宗教は何か`,`ヒンドゥー教`,`そのため牛肉を食べない人が多いです。`],
+  [1,`世界で最も多くの地域で公用語・国際語として使われている言語は何か`,`英語`,`イギリスやアメリカなどの影響で広く使われています。`],
+  [1,`世界で母語としての話者数が最も多い言語は何か`,`中国語`,`約14億人の人口を背景に最も多いです。`],
+  [1,`熱帯の代表的な主食で、ヤシやタロイモとともに育てられる根菜は何か`,`キャッサバ`,`タピオカの原料にもなるイモ類です。`],
+  [1,`東南アジアや東アジアで主食として広く食べられている穀物は何か`,`米`,`温暖で雨の多い季節風の地域に適しています。`],
+  [1,`ヨーロッパや北アメリカ・西アジアなどでパンの原料として主食とされる穀物は何か`,`小麦`,`やや乾燥した涼しい地域でもよく育ちます。`],
+  [1,`メキシコなど中南米の伝統的な主食である、トウモロコシ粉の薄焼きパンを何というか`,`トルティーヤ`,`タコスなどに使われる伝統食です。`],
+  [1,`日本の気候に見られる、夏と冬の風向きが逆転する仕組みを何というか`,`季節風（モンスーン）`,`夏は太平洋から湿った南東風、冬はシベリアから冷たい北西風が吹きます。`],
+  [1,`赤道付近では雨が1年中多いが、どのような雨がよく降るか`,`スコール`,`午後などに短時間で激しく降る雨です。`],
+  [1,`砂漠で地下に水路を掘ってオアシスへ水を引く、西アジアなどの伝統施設を何というか`,`カナート（カレーズ）`,`水の蒸発を防ぐ工夫です。`],
+  [1,`北極圏に住むイヌイットの人々がかつて冬の移動時に雪で作った仮設住居を何というか`,`イグルー`,`雪のブロックを積み上げたドーム型の住居です。`],
+  [1,`モンゴルの遊牧民が移動しやすいように使う組み立て式のテント住居を何というか`,`ゲル`,`木枠とフェルトでできており短時間で解体できます。`],
+  [1,`地球温暖化による海面上昇で水没が心配されている太平洋の島国などの代表はどこか`,`ツバル`,`サンゴ礁の低い島国では深刻な問題となっています。`],
+  [1,`海流のうち、赤道付近から高緯度へ向かって流れる温かい海流を何というか`,`暖流`,`日本付近では黒潮（日本海流）が代表です。`],
+  [1,`海流のうち、高緯度から赤道付近へ向かって流れる冷たい海流を何というか`,`寒流`,`日本付近では親潮（千島海流）が代表です。`],
+  [1,`地中海性気候の住宅が白く塗られ窓が小さいのはなぜか`,`強い日差しを防ぐため`,`太陽光を反射し室内を涼しく保つ工夫です。`],
+  [1,`アンデス山脈の標高約3600m以上にあり「天空の都市」とも呼ばれるインカ帝国の遺跡は何か`,`マチュ・ピチュ`,`高山地域の代表的な世界遺産です。`],
+  [1,`熱帯雨林が「地球の肺」と呼ばれる理由は何か`,`二酸化炭素を吸収し酸素を出すため`,`地球の気候を保つ上で非常に重要な森林です。`],
+  [1,`世界で最も降水量が多い地域の一つはインド北東部のアッサム地方だが、理由は何か`,`湿った季節風が山にぶつかるため`,`ヒマラヤ山脈にぶつかり大量の地形性降雨が起きます。`],
+  [1,`日本と南半球のオーストラリアでは季節はどうなっているか`,`真逆（反対）`,`日本が夏の7〜8月にオーストラリアは冬になります。`],
+
+  // Ch2: アジア州 55問
+  [2,`アジア州は世界の陸地面積の約何割を占めるか`,`約3割`,`ユーラシア大陸の東側を中心に広大な面積を持ちます。`],
+  [2,`アジア州には世界の人口の約何割が住んでいるか`,`約6割`,`インドと中国をはじめ人口が非常に多い州です。`],
+  [2,`アジア州の5つの地域区分は東・東南・南・中央とあと一つは何か`,`西アジア`,`石油資源が豊富で乾燥帯が多い地域です。`],
+  [2,`世界最高峰エベレストがある、インドとチベットの間の山脈は何か`,`ヒマラヤ山脈`,`プレート同士がぶつかってできた険しい大山脈です。`],
+  [2,`ヒマラヤ山脈の北に広がる「世界の屋根」と呼ばれる標高4000m超の高原は何か`,`チベット高原`,`アジアの大河の多くがここから流れ出します。`],
+  [2,`中国の北部を流れ、黄色い泥を運ぶ大河を何というか`,`黄河`,`華北平原を流れる中国文明ゆかりの川です。`],
+  [2,`中国の中部を流れるアジア最長の川を何というか`,`長江（揚子江）`,`上海付近から東シナ海に注ぎます。`],
+  [2,`中国で人口が集中しているのは東側の沿岸部と西側の内陸部のどちらか`,`東側の沿岸部`,`雨が降り平野が多く経済特区も発達しているためです。`],
+  [2,`中国の農業で、北部と南部のおよその境目になっている川と、北部の主な作物は何か`,`秦嶺・淮河線／小麦`,`北は畑作（小麦）、南は稲作（米）が中心です。`],
+  [2,`中国が1970年代後半から外国企業を呼び込むために沿岸部に設けた地域を何というか`,`経済特区`,`深圳などが急成長し「世界の工場」と呼ばれるきっかけになりました。`],
+  [2,`中国が急速な人口増加を抑えるために1979年から2015年まで実施した政策は何か`,`一人っ子政策`,`現在は少子高齢化が進み廃止されています。`],
+  [2,`中国で人口の約9割を占める民族は何か`,`漢族`,`他にチベット族やウイグル族など55の少数民族がいます。`],
+  [2,`中国の首都はどこか`,`北京`,`政治や文化の中心都市です。`],
+  [2,`中国のIT産業やハイテク企業が集まり「中国のシリコンバレー」と呼ばれる都市はどこか`,`深圳（シンセン）`,`広東省にある巨大なハイテク都市です。`],
+  [2,`韓国の首都であり、人口が集中する大都市はどこか`,`ソウル`,`漢江沿いに発展した大都市です。`],
+  [2,`韓国が得意としている代表的な産業は何か`,`半導体・電子機器・自動車`,`サムスンや現代など世界的な企業があります。`],
+  [2,`1970〜80年代に急速に経済成長した韓国・台湾・香港・シンガポールをまとめて何と呼ぶか`,`アジアNIES`,`新興工業経済地域の略称です。`],
+  [2,`東南アジア諸国連合の略称をアルファベット4文字で何というか`,`ASEAN`,`1967年に設立され、域内の協力と経済発展を進めています。`],
+  [2,`東南アジアで米が年に2回同じ田んぼで収穫される栽培方法を何というか`,`二期作`,`高温多雨の気候を生かした米作りです。`],
+  [2,`東南アジアの主要輸出作物で、マレーシアやインドネシアで盛んなものは何か`,`天然ゴム・アブラヤシ（パーム油）`,`プランテーションで大量生産されています。`],
+  [2,`マレー半島とスマトラ島の間を通り、日本への石油タンカーも多く通る海峡は何か`,`マラッカ海峡`,`世界の海上交通の要衝です。`],
+  [2,`東南アジアのタイやベトナムの川沿いに広がる、稲作が盛んな低地地形を何というか`,`三角州（デルタ）`,`メコン川やチャオプラヤ川の河口に広がります。`],
+  [2,`東南アジアで日本の自動車メーカーなどの工場が進出している理由として大きいものは何か`,`安い労働力と市場の拡大`,`賃金が安く現地での販売も伸びているためです。`],
+  [2,`インドネシアで最も信仰されている宗教は何か`,`イスラム教`,`世界最大のイスラム教徒人口を持つ国です。`],
+  [2,`タイやミャンマーで多くの人々が信仰している宗教は何か`,`仏教`,`黄金の寺院や僧侶の姿が日常に溶け込んでいます。`],
+  [2,`フィリピンでアジアでは珍しく約8割以上の人が信仰する宗教は何か`,`キリスト教`,`かつてスペインの植民地だった歴史が関係しています。`],
+  [2,`インドの中央部に広がる、綿花の栽培が盛んな溶岩台地を何というか`,`デカン高原`,`黒い肥沃な土壌（レグール）が広がっています。`],
+  [2,`インド北部のガンジス川流域で盛んな農業は何か`,`稲作`,`雨季の豊富な水を利用しています。`],
+  [2,`インド南部のバンガロールを中心に急成長している産業は何か`,`ICT（情報通信技術）産業`,`英語が公用語の一つであることや数学教育の高さが強みです。`],
+  [2,`インドの首都はどこか`,`ニューデリー`,`歴史あるデリーの南に建設された計画都市です。`],
+  [2,`インドとパキスタンなど南アジアで近年伸びている工業製品で日本とも関わりが深いのは何か`,`自動車・衣類`,`人口増加に伴い市場も急拡大しています。`],
+  [2,`西アジアのペルシャ湾沿岸で豊富に産出されるエネルギー資源は何か`,`石油（原油）`,`世界の確認埋蔵量の約半分が集中しています。`],
+  [2,`石油の価格や生産量を調整する「石油輸出国機構」の略称は何か`,`OPEC`,`サウジアラビアなどが中心メンバーです。`],
+  [2,`西アジアの産油国が石油だけに頼らない経済を目指して進めている投資先は何か`,`観光・金融・ハイテク`,`ドバイの高層ビル群などが代表例です。`],
+  [2,`西アジアにある、キリスト教・イスラム教・ユダヤ教の3つの聖地が集まる都市はどこか`,`エルサレム`,`宗教対立の歴史が続く重要な都市です。`],
+  [2,`イスラム教の最大の聖地があるサウジアラビアの都市はどこか`,`メッカ`,`世界中の信徒がこの方向へ向かって祈ります。`],
+  [2,`アジアの中で、資源を加工して製品を輸出する「加工貿易」でいち早く発展した国はどこか`,`日本`,`戦後の高度経済成長で世界有数の経済大国になりました。`],
+  [2,`モンゴルの主要産業は古くからの遊牧に加えて近年何が増えているか`,`鉱業（石炭・銅など）`,`地下資源の輸出が経済を支えています。`],
+  [2,`ベトナムの首都と最大商業都市をそれぞれ何というか`,`ハノイ・ホーチミン`,`南北に細長い国で経済成長が著しいです。`],
+  [2,`東南アジアのシンガポールが発展した大きな理由は何か`,`中継貿易の拠点（良港）`,`世界の船が集まるハブ港として成長しました。`],
+  [2,`東アジアの「漢字・箸・儒教」などの共通点は何によって広がったか`,`古代中国の影響`,`中国王朝の文化が朝鮮半島や日本へ伝わりました。`],
+  [2,`中国で環境問題となっている大気汚染の原因の一つは何か`,`石炭の大量消費と自動車の増加`,`工場や火力発電で石炭を多く使ってきたためです。`],
+  [2,`インドの「カースト制度」は法的に禁止されているが、今もどこに影響が残っているか`,`結婚や職業などの生活習慣`,`農村部などを中心に根強く残る地域があります。`],
+  [2,`アジアで発生する強い熱帯低気圧を、日本付近では何と呼ぶか`,`台風`,`インド洋ではサイクロン、大西洋ではハリケーンと呼びます。`],
+  [2,`東南アジアでエビの養殖池を作るために伐採が進み問題になっている森林は何か`,`マングローブ林`,`海岸の生態系や津波防止に大切な林です。`],
+  [2,`中国の黄河流域など黄土高原に見られる、土を掘って作った伝統住居を何というか`,`ヤオトン（窯洞）`,`夏涼しく冬暖かい住居です。`],
+  [2,`日本の「少子高齢化」と同じ問題が近年急速に始まっているアジアの国はどこか`,`韓国・中国`,`出生率の低下が大きな社会課題になっています。`],
+  [2,`中央アジアのウズベキスタンとカザフスタンにまたがり、灌漑農業で面積が激減した湖は何か`,`アラル海`,`綿花栽培のための取水により砂漠化が進みました。`],
+  [2,`タイの首都バンコクのように1つの都市に人口と機能が極端に集中している都市を何というか`,`プライメートシティ`,`交通渋滞やスラムなどの都市問題が起きやすくなります。`],
+  [2,`インドネシアの首都ジャカルタでは地盤沈下や渋滞が深刻なため何が計画されているか`,`首都移転`,`カリマンタン島（ヌサンタラ）への移転が進められています。`],
+  [2,`中国が提唱しているアジア・ヨーロッパ・アフリカを結ぶ巨大な経済圏構想を何というか`,`一帯一路`,`インフラ整備を通じて影響力を広げています。`],
+  [2,`インド洋に面し、紅茶の産地（セイロンティー）として有名な島国はどこか`,`スリランカ`,`旧国名セイロンから名付けられた紅茶が世界的に有名です。`],
+  [2,`韓国の首都圏や日本の太平洋ベルトのように工場や人口が集積した地域がアジア各地で成長したことを何というか`,`アジアの経済成長`,`世界経済の中心の一つとなっています。`],
+  [2,`西アジアのトルコが「文明の十字路」と呼ばれる理由は何か`,`アジアとヨーロッパの境目にあるため`,`ボスポラス海峡を挟んで東西の文化が交わる場所です。`],
+  [2,`アジア全体の経済成長に伴って世界中で増えている環境・資源上の課題は何か`,`エネルギー消費とCO2排出の増加`,`省エネや再生可能エネルギーへの転換が急がれています。`],
+
+  // Ch3: ヨーロッパ州 48問
+  [3,`ヨーロッパは北海道や樺太と同じくらいの高緯度なのに冬が比較的温暖なのはなぜか`,`北大西洋海流と偏西風`,`暖かい海流の上を通る偏西風が熱を運ぶためです。`],
+  [3,`ノルウェーの海岸線に見られる、氷河に削られてできた複雑で深い入り江を何というか`,`フィヨルド`,`切り立った崖と美しい海が続く観光地でもあります。`],
+  [3,`ヨーロッパ南部にそびえ、イタリアとスイスなどの国境をなす険しい山脈は何か`,`アルプス山脈`,`モンブランやマッターホルンなどがあります。`],
+  [3,`ヨーロッパの主要河川で、ドイツを流れ世界有数の工業地帯を通る国際河川は何か`,`ライン川`,`オランダのロッテルダム港へ注ぎ水上交通に大活躍しています。`],
+  [3,`多くの国の中を流れ、流域国が自由に航行できるよう条約で定められた川を何というか`,`国際河川`,`ライン川やドナウ川が代表例です。`],
+  [3,`ヨーロッパの広い範囲で信仰されている宗教は何か`,`キリスト教`,`北部のプロテスタント、南部のカトリック、東部の正教会に分かれます。`],
+  [3,`ヨーロッパの三大言語グループはゲルマン系・ラテン系とあと一つは何か`,`スラブ系`,`それぞれ北部・南部・東部に多く分布しています。`],
+  [3,`英語やドイツ語などが属する北西ヨーロッパの言語グループは何か`,`ゲルマン系`,`オランダ語やスウェーデン語も仲間です。`],
+  [3,`フランス語・イタリア語・スペイン語などが属する南ヨーロッパの言語グループは何か`,`ラテン系`,`古代ローマ帝国のラテン語がもとになっています。`],
+  [3,`ロシア語やポーランド語などが属する東ヨーロッパの言語グループは何か`,`スラブ系`,`キリル文字を使う国も多くあります。`],
+  [3,`ヨーロッパの北西部（フランス・ドイツなど）で広く行われる、作物栽培と家畜飼育を組み合わせた農業は何か`,`混合農業`,`小麦やライ麦と豚・牛の飼育を組み合わせます。`],
+  [3,`オランダやデンマークなど涼しく牧草が育ちやすい地域で盛んな農業は何か`,`酪農`,`乳牛を育てて牛乳やチーズ・バターを生産します。`],
+  [3,`イタリアやスペインなど南ヨーロッパで盛んな農業は何か`,`地中海式農業`,`夏の乾燥に強いオリーブやぶどう・かんきつ類を育てます。`],
+  [3,`ヨーロッパ連合の略称をアルファベット2文字で何というか`,`EU`,`加盟国間の関税撤廃や人や物の自由な移動を目指しています。`],
+  [3,`EU加盟国の多くで導入されている共通通貨を何というか`,`ユーロ`,`通貨の両替の手間が省け経済が一体化しやすくなりました。`],
+  [3,`EUの本部が置かれているベルギーの首都はどこか`,`ブリュッセル`,`「ヨーロッパの首都」とも呼ばれます。`],
+  [3,`2020年に国民投票の結果を受けてEUから正式に離脱した国はどこか`,`イギリス`,`ブレグジット（Brexit）と呼ばれ大きな話題になりました。`],
+  [3,`EUに加盟している国の間でパスポート検査なしで国境を越えられる協定を何というか`,`シェンゲン協定`,`人や物の移動がとてもスムーズになります。`],
+  [3,`EU内で経済水準の格差を埋めるため、資金援助などが行われるのはどのような地域か`,`東ヨーロッパなどの遅れた地域`,`加盟国全体の底上げを図っています。`],
+  [3,`フランス・ドイツ・イギリス・スペインが協力して製造している有名な大型旅客機会社は何か`,`エアバス`,`アメリカ（ボーイング）に対抗するヨーロッパの航空産業です。`],
+  [3,`フランスのトゥールーズ周辺で発達している最先端の産業は何か`,`航空・宇宙産業`,`エアバス社の本社や最終組立工場があります。`],
+  [3,`ドイツ最大の工業地帯で、石炭や鉄鋼から先端産業へ転換したのはどこか`,`ルール工業地帯`,`ライン川の水運を生かして発展しました。`],
+  [3,`ドイツで世界的に有名な産業は何か`,`自動車・機械・化学`,`ベンツ、BMW、フォルクスワーゲンなどがあります。`],
+  [3,`ヨーロッパの玄関口とも呼ばれ、ライン川河口にある世界有数の貿易港はどこか`,`ロッテルダム（オランダ）`,`EU全域へ貨物を運ぶ中継拠点です。`],
+  [3,`オランダで海面より低い土地を堤防で囲んで干拓して作った土地を何というか`,`ポルダー`,`風車で排水していた歴史でも有名です。`],
+  [3,`18世紀に世界で最初に産業革命が起こった国はどこか`,`イギリス`,`石炭や鉄鉱石を利用して綿織物工業や蒸気機関が発達しました。`],
+  [3,`北海の海底でイギリスやノルウェーが採掘しているエネルギー資源は何か`,`石油・天然ガス`,`北海油田としてヨーロッパのエネルギーを支えています。`],
+  [3,`フランスで発電電力量の約7割を占める発電方法は何か`,`原子力発電`,`資源が少ないため早くから原子力を推進しました。`],
+  [3,`ノルウェーで発電電力量の約9割以上を占める自然エネルギー発電は何か`,`水力発電`,`フィヨルド周辺の急な地形と豊かな雪解け水を生かしています。`],
+  [3,`アイスランドで豊富に利用されている地球の内部の熱を使った発電は何か`,`地熱発電`,`火山の島ならではのクリーンエネルギーです。`],
+  [3,`デンマークなどが世界に先駆けて導入を進めている再生可能エネルギーは何か`,`風力発電`,`北海から吹く強い偏西風を生かしています。`],
+  [3,`イタリアのミラノやフランスのパリで世界的に有名な産業は何か`,`ファッション・ブランド産業`,`デザインや伝統技術を重視した製品が強みです。`],
+  [3,`イタリアが「世界の観光大国」の一つである理由は何か`,`古代ローマやルネサンスの世界遺産が多いため`,`世界遺産の登録数で世界トップクラスです。`],
+  [3,`スイスが内陸国で資源が少ないにもかかわらず豊かな理由は何か`,`精密機械工業・金融業・観光業`,`時計や医薬品、アルプス観光が盛んです。`],
+  [3,`ヨーロッパで夏に多くの人がとる長い休みを何というか`,`バカンス`,`地中海沿岸などのリゾートへ旅行する文化があります。`],
+  [3,`イギリスとフランスを結ぶドーバー海峡の下を通る鉄道トンネルを何というか`,`ユーロトンネル（英仏海峡トンネル）`,`ロンドンとパリを高速鉄道ユーロスターが結びます。`],
+  [3,`ヨーロッパで環境保護への意識が高まり導入が進んでいる税制は何か`,`環境税（炭素税）`,`二酸化炭素排出を減らす取り組みが進んでいます。`],
+  [3,`スペインやポルトガルがある半島を何というか`,`イベリア半島`,`大航海時代に世界の海へ乗り出した地域です。`],
+  [3,`ノルウェーとスウェーデンがある北ヨーロッパの半島を何というか`,`スカンディナビア半島`,`北極圏にまたがり白夜が見られる地域もあります。`],
+  [3,`ヨーロッパとアジアにまたがるロシアの首都はどこか`,`モスクワ`,`ロシアの政治・経済の中心です。`],
+  [3,`ロシアで世界最大の埋蔵量を誇るエネルギー資源は何か`,`天然ガス`,`パイプラインで周辺国に輸出されています。`],
+  [3,`ロシアの広大なシベリアを東西に横断する世界最長の鉄道は何か`,`シベリア鉄道`,`モスクワからウラジオストクまで約9300kmを結びます。`],
+  [3,`ヨーロッパで近年大きな社会問題となっている、アフリカや西アジアからの人の流入は何か`,`難民・移民問題`,`受け入れをめぐってEU内で議論が続いています。`],
+  [3,`ドイツやフランスが中心となって進める自動車産業の大きな転換は何か`,`電気自動車（EV）へのシフト`,`脱炭素社会に向けた動きです。`],
+  [3,`ギリシャの首都で、古代オリンピックやパルテノン神殿で有名な都市はどこか`,`アテネ`,`古代ギリシャ文明の中心地です。`],
+  [3,`ロンドンの旧王立天文台が本初子午線の基準になっているが、そこを流れる川は何か`,`テムズ川`,`ロンドンの中心を流れる有名な川です。`],
+  [3,`パリを流れる美しい川で、ルーブル美術館やエッフェル塔が近くにあるのは何か`,`セーヌ川`,`河岸は世界遺産に登録されています。`],
+  [3,`EUの仕組みで「ヨーロッパ議会」などを通じて加盟国が協力するのはなぜか`,`戦争を防ぎ経済力を高めるため`,`二度の世界大戦の反省から統合が始まりました。`],
+
+  // Ch4: アフリカ州 42問
+  [4,`アフリカ大陸の北部に広がる世界最大の砂漠は何か`,`サハラ砂漠`,`日本の面積の約25倍もある巨大な砂漠です。`],
+  [4,`アフリカ大陸の東部を南北に走る、大地が裂けてできた巨大な谷を何というか`,`大地溝帯（グレート・リフト・バレー）`,`キリマンジャロや大きな湖が並んでいます。`],
+  [4,`アフリカ大陸最高峰の山（標高5895m）は何か`,`キリマンジャロ`,`赤道近くにあるのに山頂には雪と氷河があります。`],
+  [4,`サハラ砂漠を流れて地中海に注ぐ世界最長級の川は何か`,`ナイル川`,`古代エジプト文明をはぐくんだ大河です。`],
+  [4,`アフリカ中央部の熱帯雨林を流れて大西洋に注ぐ大河は何か`,`コンゴ川`,`赤道を2回横切るほど豊かな水量を持ちます。`],
+  [4,`サハラ砂漠の南側の縁に広がる、ステップ気候の半乾燥地帯を何というか`,`サヘル`,`過放牧や干ばつにより砂漠化が進んでいる地域です。`],
+  [4,`サヘル地域などで砂漠化が進む主な人為的理由は何か`,`過放牧・過耕作・薪の乱伐`,`人口増加に伴い草や木を消費しすぎてしまうためです。`],
+  [4,`アフリカ諸国の国境に直線が多いのはなぜか`,`ヨーロッパの植民地時代に引かれたため`,`民族の分布を無視して領土を分け合った歴史が背景です。`],
+  [4,`植民地支配の影響から現在もアフリカ多くの国で公用語となっている言語は何か`,`英語やフランス語`,`国の中に多くの民族語があるため旧宗主国の言葉が使われます。`],
+  [4,`1960年に17か国が独立したことから、この年は何と呼ばれるか`,`アフリカの年`,`多くのアフリカ諸国が独立を果たした転機の年です。`],
+  [4,`特定の農産物や鉱産物などの輸出に経済を大きく頼る仕組みを何というか`,`モノカルチャー経済`,`天候不順や国際価格の下落で経済が不安定になりやすいです。`],
+  [4,`ガーナやコートジボワールで生産量が世界トップクラスの農産物は何か`,`カカオ`,`チョコレートの原料で、児童労働の問題も課題になっています。`],
+  [4,`エチオピアやケニアで生産が盛んな嗜好品作物は何か`,`コーヒー豆・茶`,`高地の涼しい気候を生かして栽培されています。`],
+  [4,`アフリカのサバンナ地域などで焼畑農業などにより自給用に作られるイモ類は何か`,`キャッサバ・ヤムイモ`,`主食として広く食べられています。`],
+  [4,`南アフリカ共和国やコンゴ民主共和国で豊富に産出される貴金属・宝石は何か`,`金・ダイヤモンド`,`レアメタル（希少金属）の産出も非常に多いです。`],
+  [4,`スマートフォンや電気自動車の電池に不可欠で、コンゴ民主共和国が世界最大の産出国となっている鉱物は何か`,`コバルト`,`レアメタルの一種として世界で注目されています。`],
+  [4,`ナイジェリアやアルジェリア・アンゴラなどで輸出の多くを占めるエネルギー資源は何か`,`石油（原油）`,`アフリカ最大の産油国の一つはナイジェリアです。`],
+  [4,`南アフリカ共和国で1991年まで続けられていた白人による人種隔離政策を何というか`,`アパルトヘイト`,`国際的な批判や抵抗運動により撤廃されました。`],
+  [4,`アパルトヘイト撤廃に尽力し、南アフリカ初の黒人大統領となった人物は誰か`,`ネルソン・マンデラ`,`ノーベル平和賞も受賞した国民的英雄です。`],
+  [4,`アフリカ北部のエジプトやモロッコなどで広く信仰されている宗教は何か`,`イスラム教`,`アラブ系の人々が多く暮らしています。`],
+  [4,`サハラ砂漠より南のアフリカで広く信仰されている宗教は何か`,`キリスト教と伝統宗教`,`宣教師の活動などによりキリスト教徒が増えました。`],
+  [4,`アフリカで人口が急増しており「最後のフロンティア」と呼ばれる理由は何か`,`豊富な若年層と巨大な市場の伸び代`,`将来的に世界人口の大きな割合を占めると予測されています。`],
+  [4,`アフリカ諸国が地域の協力と発展を目指して結成している国際組織は何か`,`アフリカ連合（AU）`,`平和維持や経済統合を進めています。`],
+  [4,`発展途上国の生産者から適正な価格で直接商品を買うことで貧困をなくす貿易を何というか`,`フェアトレード`,`カカオやコーヒーなどで広がっています。`],
+  [4,`アフリカのケニアなどで近年急速に普及している、銀行口座がなくても送金できるサービスは何か`,`モバイルマネー（携帯電話送金）`,`M-PESAなどが代表的で固定電話よりスマホが先に普及しました。`],
+  [4,`エジプトのカイロ付近に建てられた、古代王の墓である世界遺産は何か`,`ピラミッド`,`ナイル川の恵みから生まれた古代文明の象徴です。`],
+  [4,`ナイル川の水不足や洪水を防ぐためにエジプトに建設された巨大なダムは何か`,`アスワン・ハイ・ダム`,`発電や農業に役立つ一方、下流の土壌が痩せる問題も起きました。`],
+  [4,`アフリカの国々が輸出する資源（カカオや鉱物）は「一次産品」と呼ばれるが、課題は何か`,`加工品より価格が安く変動が大きいこと`,`自国内での工業化（付加価値を高めること）が求められています。`],
+  [4,`中国が近年アフリカで道路や鉄道・港湾を盛んに建設している目的は何か`,`地下資源の確保と友好国の拡大`,`インフラ支援と引き換えに資源や影響力を得ています。`],
+  [4,`アフリカ東部のケニアやタンザニアで外貨獲得の大きな柱になっている産業は何か`,`観光業（サファリなど）`,`野生動物の保護と観光の両立が課題です。`],
+  [4,`アフリカの都市部で急速な人口流入により周辺に形成される不法居住区を何というか`,`スラム`,`上下水道や教育などのインフラ整備が追いついていません。`],
+  [4,`アフリカ南部にある世界三大瀑布の一つで、ザンベジ川にかかる滝は何か`,`ビクトリアの滝`,`「雷鳴のとどろく水煙」とも呼ばれます。`],
+  [4,`アフリカ大陸の南端近くにある、大西洋とインド洋を分ける有名な岬は何か`,`喜望峰`,`大航海時代にバスコ・ダ・ガマがインド航路開拓で回りました。`],
+  [4,`アフリカ東部の島国で、バオバブの木やキツネザルなど独自の生態系がある国はどこか`,`マダガスカル`,`インド洋に浮かぶ大きな島国です。`],
+  [4,`アフリカで最も人口が多い国（約2億人以上）はどこか`,`ナイジェリア`,`経済成長も著しい西アフリカの大国です。`],
+  [4,`アフリカで感染症対策や衛生環境の改善が重要な理由は何か`,`乳幼児死亡率が高く平均寿命が短いため`,`安全な水の確保や医療支援が課題です。`],
+  [4,`日本が主催してアフリカの開発や支援を話し合う国際会議の略称は何か`,`TICAD（アフリカ開発会議）`,`1993年から継続的に開かれています。`],
+  [4,`カカオ農園などで大人が足りないために子どもが危険な仕事につかされる問題は何か`,`児童労働`,`教育を受ける権利が奪われることが問題視されています。`],
+  [4,`アフリカ大陸北西端とスペインを隔てる狭い海峡は何か`,`ジブラルタル海峡`,`地中海と大西洋を結ぶ重要な海峡です。`],
+  [4,`ザンビアなどで産出され、電気配線などに使われる赤い金属資源は何か`,`銅`,`「カッパーベルト」と呼ばれる世界有数の産地があります。`],
+  [4,`アフリカ南部のボツワナで国の収入の大部分を支えている宝石資源は何か`,`ダイヤモンド`,`資源収入を教育や医療に投資し安定成長した国として知られます。`],
+  [4,`アフリカの教育普及で近年取り組まれていることは何か`,`初等教育の無償化と女子教育の推進`,`識字率向上により産業の高度化を目指しています。`],
+
+  // Ch5: 北アメリカ州 48問
+  [5,`北アメリカ大陸の西側を南北に走る険しい山脈は何か`,`ロッキー山脈`,`環太平洋造山帯に属する若い山脈です。`],
+  [5,`アメリカ合衆国の東部に広がる、なだらかで石炭を多く含む山脈は何か`,`アパラチア山脈`,`古い時代にできたため山頂が丸くなっています。`],
+  [5,`アメリカの中央部を南北に流れ、メキシコ湾に注ぐ大河は何か`,`ミシシッピ川`,`広大な中央平原（プレーリー）を潤しています。`],
+  [5,`アメリカとカナダの国境に位置する5つの大きな湖をまとめて何と呼ぶか`,`五大湖`,`スペリオル湖・ミシガン湖などがあり水運や工業に重要です。`],
+  [5,`アメリカの西海岸南部にある、1年中温暖で雨が少なく映画産業なども盛んな気候は何か`,`地中海性気候`,`ロサンゼルス周辺がこの気候です。`],
+  [5,`アメリカ西部の乾燥した大平原で、かつて草原だった場所を何というか`,`グレートプレーンズ`,`現在は地下水をくみ上げて大規模な農業が行われています。`],
+  [5,`アメリカの中央部から西部にかけて行われる、気候や土壌に最も適した作物を大量生産する農業の考え方を何というか`,`適地適作`,`コーンベルトや小麦地帯などがきれいに分かれています。`],
+  [5,`アメリカの小麦地帯などで大型機械や飛行機を使って効率よく行う農業を何というか`,`企業的農業`,`少数の人で広大な農地を管理し輸出します。`],
+  [5,`グレートプレーンズなどで地下水を円形にまいて作る農地を何というか`,`センターピボット`,`上空から見ると緑の丸い円がたくさん並んで見えます。`],
+  [5,`アメリカの農業・畜産・食品加工・流通までを巨大企業が一体で行う仕組みを何というか`,`アグリビジネス`,`世界の食料輸出をリードしています。`],
+  [5,`アメリカの「コーンベルト」で育てられたトウモロコシの主な用途は何か`,`家畜の飼料やバイオエタノール`,`牛肉生産や自動車燃料に使われます。`],
+  [5,`アメリカ合衆国でかつて自動車や鉄鋼など重工業が栄えた北東部の工業地域を何というか`,`スノーベルト（ラストベルト）`,`デトロイト（自動車）やピッツバーグ（鉄鋼）が代表でした。`],
+  [5,`1970年代以降、温暖で人件費の安い南部・西部に移動した先端産業地域を何というか`,`サンベルト`,`北緯37度以南の地域を指します。`],
+  [5,`カリフォルニア州のサンフランシスコ郊外にある、世界最大のIT企業集積地を何というか`,`シリコンバレー`,`AppleやGoogleなどの有名企業が集まっています。`],
+  [5,`アメリカ南部テキサス州にあり、NASAの宇宙センターで有名な都市はどこか`,`ヒューストン`,`航空宇宙産業や石油化学工業も盛んです。`],
+  [5,`アメリカ北西部にあり、マイクロソフトやアマゾン、ボーイングなどが集まる都市は何か`,`シアトル`,`太平洋に面し日本とも交流が深い都市です。`],
+  [5,`アメリカ最大の都市で、ウォール街や国連本部がある世界経済の中心はどこか`,`ニューヨーク`,`自由の女神でも有名な東海岸の大都市です。`],
+  [5,`アメリカ合衆国の首都はどこか`,`ワシントンD.C.`,`ホワイトハウスや連邦議会議事堂があります。`],
+  [5,`アメリカの自動車工業の中心地として「モーターシティ」と呼ばれた都市はどこか`,`デトロイト`,`五大湖の水運と鉄鉱石・石炭の輸送の便で発展しました。`],
+  [5,`アメリカで世界中に店舗や工場を展開する巨大な企業（マクドナルドやAppleなど）を何というか`,`多国籍企業`,`国境を越えて活動し大きな影響力を持っています。`],
+  [5,`アメリカは世界中の様々な民族が集まっているため何と呼ばれることがあるか`,`人種のるつぼ（サラダボウル）`,`多様な文化が共存・混在している社会を表します。`],
+  [5,`アメリカで近年増加している、スペイン語を話す中南米出身者とその子孫を何というか`,`ヒスパニック`,`英語に次ぐ第2の言語としてスペイン語が広く使われます。`],
+  [5,`北アメリカ大陸にもともと暮らしていた先住民を何というか`,`ネイティブアメリカン（インディアン）・イヌイット`,`ヨーロッパ人移住前から独自の文化を築いていました。`],
+  [5,`カナダの東部にあり、フランス語を公用語として使う人が多い州はどこか`,`ケベック州`,`かつてフランス領だった歴史的背景があります。`],
+  [5,`カナダの輸出で大きな割合を占める農産物・林産物は何か`,`小麦・木材（パルプ）・菜種`,`広大な針葉樹林とプレーリーを生かしています。`],
+  [5,`カナダの首都はどこか`,`オタワ`,`トロントやモントリオールと並ぶ主要都市です。`],
+  [5,`メキシコの首都で、標高約2200mの盆地にある巨大都市はどこか`,`メキシコシティ`,`人口2000万人を超える大都市圏です。`],
+  [5,`メキシコの国境付近にアメリカなどの自動車や家電工場が多く進出している理由は何か`,`賃金が安くアメリカ市場へ関税なしで輸出できるため`,`USMCA（旧NAFTA）の協定を生かしています。`],
+  [5,`アメリカ・カナダ・メキシコの3か国が結んでいる自由貿易協定の現在の名称は何か`,`USMCA`,`旧NAFTAから2020年に改定されました。`],
+  [5,`カリブ海に浮かぶ国々の中で、サトウキビや観光業が盛んな島国群を何と呼ぶか`,`西インド諸島`,`キューバやジャマイカなどが含まれます。`],
+  [5,`パナマ運河が1914年に開通したことで最も大きな恩恵を受けた航路は何か`,`ニューヨーク〜サンフランシスコなど大西洋と太平洋の往来`,`南米の南端を回る必要がなくなり大幅に時間短縮されました。`],
+  [5,`アメリカの「五大湖」と大西洋を結ぶ川を何というか`,`セントローレンス川`,`カナダを流れて大西洋に注ぎます。`],
+  [5,`アメリカの西海岸・ロサンゼルス近郊のハリウッドで有名な産業は何か`,`映画・エンターテインメント産業`,`世界の文化に大きな影響を与えています。`],
+  [5,`アラスカ（アメリカ合衆国の飛び地）で豊富に採掘される資源は何か`,`石油・天然ガス`,`パイプラインで南部の港へ運ばれます。`],
+  [5,`アメリカの牛肉生産で、最後に穀物を与えて短期間で太らせる大規模飼育場を何というか`,`フィードロット`,`鉄道沿線などにあり効率よく牛肉を生産します。`],
+  [5,`アメリカの農業で使われる地下水（オガララ帯水層など）が減少している理由は何か`,`センターピボットなどによる過剰なくみ上げ`,`将来の水不足が心配されています。`],
+  [5,`アメリカで都市の中心部の空洞化や格差が広がる背景にあるのは何か`,`車社会の発達による郊外への移住と産業の変化`,`郊外のショッピングモールが発達しました。`],
+  [5,`アメリカ合衆国の独立が宣言された年はいつか`,`1776年`,`イギリスの植民地から独立して建国されました。`],
+  [5,`北米の東海岸（ボストン〜ワシントン）に連なる巨大な都市圏を何というか`,`メガロポリス`,`政治・経済・大学などが密集しています。`],
+  [5,`アメリカ合衆国の州の数は全部でいくつか`,`50州`,`星条旗の50個の星は現在の州の数を表しています。`],
+  [5,`ハワイ州がアメリカにとって観光以外に重要な理由は何か`,`太平洋の軍事・交通の要衝であるため`,`日本とも時差や観光で深いつながりがあります。`],
+  [5,`カナダのトロントと並ぶ太平洋岸の港湾都市で、日本との貿易や留学先として人気なのはどこか`,`バンクーバー`,`温暖でアジア系住民も多い都市です。`],
+  [5,`アメリカとメキシコの国境を流れる川は何か`,`リオ・グランデ川`,`メキシコからの移民問題が注目される国境地帯です。`],
+  [5,`アメリカで世界最大の産出量を誇る「シェールガス・シェールオイル」とは何か`,`地下の硬い頁岩層から採る石油・天然ガス`,`アメリカがエネルギー輸出国になるきっかけとなりました。`],
+  [5,`アメリカから日本へ最も多く輸入されている農産物は何か`,`トウモロコシ・牛肉・大豆`,`日本の食料自給率を考える上でも重要な相手国です。`],
+  [5,`カナダの東海岸沖のグランドバンクが世界有数の漁場である理由は何か`,`暖流と寒流がぶつかる潮目だから`,`プランクトンが豊富で魚が集まります。`],
+  [5,`アメリカの環境政策で近年問題になった、ハリケーンや山火事の激甚化の背景は何か`,`地球温暖化による気候変動`,`カリフォルニアの乾燥による山火事が頻発しています。`],
+  [5,`北アメリカ大陸の面積は世界で何番目に大きいか`,`3番目`,`アジア・アフリカに次ぐ広さです。`],
+
+  // Ch6: 南アメリカ州 44問
+  [6,`南アメリカ大陸の西側を南北に連なる、世界最長の山脈は何か`,`アンデス山脈`,`全長約7500kmにも及ぶ険しい山脈です。`],
+  [6,`南アメリカ大陸の北部を東へ流れ大西洋に注ぐ、流域面積世界最大の川は何か`,`アマゾン川`,`水量も世界最大で巨大な熱帯雨林を形成しています。`],
+  [6,`アマゾン川流域に広がる世界最大の熱帯雨林を何というか`,`セルバ`,`「地球の肺」とも呼ばれる多様な生物の宝庫です。`],
+  [6,`アルゼンチンからウルグアイにかけて広がる肥沃な温帯草原を何というか`,`パンパ`,`小麦の栽培や牛の放牧が非常に盛んです。`],
+  [6,`ブラジル高原に広がる熱帯の草原（サバナ）を何というか`,`カンポ`,`近年は「セラード」と呼ばれる地域の農業開発が進んでいます。`],
+  [6,`アンデス山脈の標高約3000m付近に栄えた古代文明は何か`,`インカ帝国`,`石組みの建築や段々畑、リャマ・アルパカの飼育で知られます。`],
+  [6,`南アメリカのほとんどの国で使われている公用語は何か`,`スペイン語`,`スペインによる植民地支配の歴史が原因です。`],
+  [6,`南アメリカ最大の国ブラジルで使われている公用語は何か`,`ポルトガル語`,`大航海時代のトルデシリャス条約によりポルトガル領となったためです。`],
+  [6,`南アメリカで広く信仰されている宗教は何か`,`キリスト教（カトリック）`,`スペイン・ポルトガルから伝わりました。`],
+  [6,`先住民と白人の混血の人々を南アメリカで何と呼ぶか`,`メスチソ`,`多様な人種が混ざり合っているのが南米の特徴です。`],
+  [6,`ブラジルにアフリカ系住民が多い歴史的理由は何か`,`サトウキビ農園などの奴隷として連れてこられたため`,`サンバやカポエイラなど独自の文化につながっています。`],
+  [6,`ブラジルなど南アメリカへの日系人移住が20世紀初頭に増えたきっかけは何か`,`コーヒー農園などの労働力不足`,`サンパウロを中心に大きな日系人社会があります。`],
+  [6,`ブラジルが世界第1位の輸出量を誇る農産物・畜産物の代表は何か`,`コーヒー豆・大豆・さとうきび・鶏肉`,`広大な国土を生かした農業大国です。`],
+  [6,`ブラジルがさとうきびから大量に作っている自動車用燃料を何というか`,`バイオエタノール`,`石油の消費を抑え二酸化炭素を増やしにくい燃料です。`],
+  [6,`ブラジルのセラード開発で世界的な輸出作物に成長した豆類は何か`,`大豆`,`日本の支援もあり不毛の土地が巨大な農地に変わりました。`],
+  [6,`ブラジル北東部のカラジャス鉱山などで大量に採掘され日本へも輸出される鉱物は何か`,`鉄鉱石`,`世界有数の鉄鉱石輸出国です。`],
+  [6,`アマゾン川の熱帯雨林が急速に減少している主な理由は何か`,`牧場・農地開発や違法伐採・道路建設`,`地球環境保護のため伐採規制と開発の両立が課題です。`],
+  [6,`ブラジルの首都は最大都市サンパウロやリオデジャネイロではなくどこか`,`ブラジリア`,`内陸部の開発を進めるために1960年に作られた計画都市です。`],
+  [6,`ブラジルで世界三大カーニバルの一つが開かれる沿岸の観光都市はどこか`,`リオデジャネイロ`,`サンバのカーニバルやコルコバードのキリスト像で有名です。`],
+  [6,`ブラジルで近年急成長している航空機メーカー（エンブラエルなど）や自動車工業が集まる地域はどこか`,`サンパウロ周辺`,`南米最大の工業・商業都市です。`],
+  [6,`アルゼンチンの首都であり、タンゴ発祥の地としても知られる都市はどこか`,`ブエノスアイレス`,`ラプラタ川の河口に位置する大都市です。`],
+  [6,`チリの経済を支え、日本へも大量に輸出されている鉱産資源は何か`,`銅`,`世界最大の銅生産国であり「銅の国」と呼ばれます。`],
+  [6,`チリの南北に細長い地形の北部にあり、世界で最も乾燥した砂漠の一つは何か`,`アタカマ砂漠`,`天体観測に最適な場所としても知られています。`],
+  [6,`チリが南半球にある季節の逆転を生かして日本へ輸出している農水産物は何か`,`さけ・ます、ぶどう、ワイン`,`日本が冬の時期に新鮮な果物や魚介を届けられます。`],
+  [6,`ペルーやチリの沖合が世界有数の漁場である理由は何か`,`フンボルト海流（寒流）と湧昇流による豊富なプランクトン`,`カタクチイワシなどが大量に獲れます。`],
+  [6,`ペルー沖の海水温が数年おきに異常に高くなり、世界の異常気象を引き起こす現象は何か`,`エルニーニョ現象`,`漁獲量の激減や世界各地の干ばつ・洪水につながります。`],
+  [6,`アンデス山脈の標高の高い地域で毛織物や運搬用として飼育されてきた動物は何か`,`リャマ・アルパカ`,`高地の厳しい寒さに適応した家畜です。`],
+  [6,`ボリビアのウユニ塩湖などで近年注目されている、電気自動車の電池に不可欠な資源は何か`,`リチウム`,`チリ・ボリビア・アルゼンチンの「リチウム・トライアングル」に集中しています。`],
+  [6,`ベネズエラで豊富に埋蔵されているエネルギー資源は何か`,`石油（原油）`,`世界最大級の確認埋蔵量を持ちます。`],
+  [6,`ブラジルやアルゼンチンなど南米諸国が結成している関税同盟・経済協力組織は何か`,`メルコスール（南米南部共同市場）`,`域内貿易の拡大を目指しています。`],
+  [6,`リオデジャネイロなどの大都市周辺に見られる貧困層の居住地域（スラム）をブラジルで何というか`,`ファベーラ`,`急激な都市化と貧富の差が社会問題になっています。`],
+  [6,`コロンビアの代表的な輸出品であり、世界的にブランド化している作物は何か`,`コーヒー豆`,`アンデス山脈の斜面で高品質な豆が育てられています。`],
+  [6,`エクアドルの沖合1000kmにあり、独自の進化を遂げた生物が多い世界自然遺産は何か`,`ガラパゴス諸島`,`ダーウィンの進化論のきっかけとなった島々です。`],
+  [6,`南アメリカ最南端の海峡（マゼラン海峡付近）を回って太平洋に出た探検家は誰か`,`マゼラン`,`世界周航を成し遂げた艦隊の指揮官です。`],
+  [6,`アンデス山脈の急斜面にインカ帝国時代から作られてきた階段状の畑を何というか`,`段々畑`,`限られた平地を有効活用し土砂崩れを防ぐ工夫です。`],
+  [6,`南米から世界中に広まった代表的な農作物を2つ挙げると何か`,`じゃがいも・とうもろこし（トマト・カカオも）`,`大航海時代以降、ヨーロッパやアジアの食生活を変えました。`],
+  [6,`ペルーの首都はどこか`,`リマ`,`太平洋岸にある歴史ある都市です。`],
+  [6,`ボリビアとペルーの国境にあり、標高約3800mに位置する世界最高所の汽船航行可能湖は何か`,`チチカカ湖`,`トトラというアシで作った浮島で暮らす人々もいます。`],
+  [6,`ブラジルの熱帯雨林保護と先住民の権利を守るために作られている地域を何というか`,`先住民保護区`,`森林火災や違法採掘から守る取り組みが続いています。`],
+  [6,`南アメリカ州の面積で第1位はブラジルだが、第2位の国はどこか`,`アルゼンチン`,`南北に長く温帯から寒帯近くまで広がります。`],
+  [6,`南米諸国で19世紀前半に独立を導いた背景にはヨーロッパの何の影響があるか`,`フランス革命やアメリカ独立・ナポレオン戦争`,`スペイン・ポルトガル本国の弱体化に乗じて独立しました。`],
+  [6,`ブラジルの気候は北部が熱帯雨林・サバナだが、サンパウロなど南部は何気候が多いか`,`温帯`,`季節の変化があり過ごしやすい気候です。`],
+  [6,`日本とブラジルは地球のほぼ反対側にあり時差は何時間か`,`12時間`,`日本が昼の12時のときブラジリアは同じ日の午前0時です。`],
+  [6,`南アメリカの経済発展を後押しするため近年輸出先として急増している国はどこか`,`中国`,`大豆や鉄鉱石、銅などの最大の買い手となっています。`],
+
+  // Ch7: オセアニア州・日本の姿 52問
+  [7,`オセアニア州で最大の面積を持つ国はどこか`,`オーストラリア`,`大陸そのものが1つの国になっています。`],
+  [7,`オーストラリアの首都はどこか`,`キャンベラ`,`シドニーとメルボルンの対立を避けるため中間に作られた計画都市です。`],
+  [7,`オーストラリアの中央部から西部に広がる乾燥地域の大部分は何気候か`,`砂漠気候・ステップ気候`,`人が多く住むのは東海岸や南東海岸です。`],
+  [7,`オーストラリアの北東岸に広がる世界最大のサンゴ礁地帯を何というか`,`グレート・バリア・リーフ`,`世界自然遺産にも登録されている美しい海です。`],
+  [7,`オーストラリア中央部にある巨大な一枚岩で、先住民の聖地は何か`,`ウルル（エアーズロック）`,`現在は環境・文化保護のため登頂が禁止されています。`],
+  [7,`オーストラリアの先住民を何というか`,`アボリジニ`,`古くから自然とともに暮らし独自の文化を持っています。`],
+  [7,`ニュージーランドの先住民を何というか`,`マオリ`,`ラグビー代表の「ハカ」など伝統文化が大切にされています。`],
+  [7,`オーストラリアが1970年代まで続けていた、白人以外の移住を制限する政策を何というか`,`白豪主義`,`現在は廃止され「多文化主義」へと転換しました。`],
+  [7,`白豪主義の廃止後、オーストラリアがアジア系移民などを積極的に受け入れている方針を何というか`,`多文化主義`,`異なる文化を認め合い社会を豊かにする考え方です。`],
+  [7,`オーストラリアで乾燥した内陸部の牧場で行われる羊や牛の放牧に利用される地下水盆地を何というか`,`大鑽井盆地（グレートアーテジアン盆地）`,`井戸を掘ると地下水が自噴する場所があります。`],
+  [7,`オーストラリアの農業で、南東部や南西部で盛んなのは何か`,`小麦の栽培と羊の飼育`,`乾燥に強い作物と家畜が中心です。`],
+  [7,`オーストラリアから日本へ最も多く輸出されている鉱産・エネルギー資源は何か`,`石炭・鉄鉱石・液化天然ガス（LNG）`,`日本の重要な資源供給国です。`],
+  [7,`オーストラリアの鉄鉱石や石炭を採掘するときによく使われる、地面を上から掘り進む方法は何か`,`露天掘り`,`地下深くに坑道を掘らず大型重機で効率よく採掘します。`],
+  [7,`オーストラリアの貿易相手国として、1970年代以降イギリスに代わって急増したのはどの地域か`,`アジア諸国（日本・中国など）`,`地理的に近く成長著しいアジアとの結びつきを強めました。`],
+  [7,`ニュージーランドの首都と最大都市をそれぞれ何というか`,`ウェリントン・オークランド`,`南北2つの大きな島からなる国です。`],
+  [7,`ニュージーランドで国の総人口よりもはるかに多く飼育されている動物は何か`,`羊（ヒツジ）`,`温暖な西岸海洋性気候を生かした牧羊や酪農が盛んです。`],
+  [7,`オセアニアの島々を3つに分類したときの名称は何か`,`メラネシア・ミクロネシア・ポリネシア`,`ハワイやニュージーランド・イースター島を結ぶのがポリネシアです。`],
+  [7,`オーストラリアと日本の関係が貿易で非常に相性が良い理由は何か`,`日本は工業製品を輸出し、オーストラリアは資源や農産物を輸出するため`,`お互いに足りないものを補い合う関係です。`],
+  [7,`オーストラリアと日本は季節が逆であるため、観光や農業でどのようなメリットがあるか`,`日本の冬に夏野菜や果実を輸出でき、避寒・避暑の観光ができる`,`時期をずらした交流が盛んです。`],
+  [7,`オーストラリアで「コアラ」や「カンガルー」など独自の有袋類が多い理由は何か`,`古い時代に他の大陸と切り離されたため`,`独自の進化を遂げた動物が多く生息しています。`],
+  [7,`オセアニアの小島嶼国（キリバスやツバルなど）が直面している地球規模の危機は何か`,`地球温暖化による海面上昇`,`土地の浸水や塩害が深刻化しています。`],
+  [7,`オーストラリアのシドニーにある、貝殻やヨットの帆のような屋根が特徴の世界遺産は何か`,`シドニー・オペラハウス`,`オーストラリアを象徴する近代建築です。`],
+  [7,`オーストラリアが加盟しているアジア太平洋地域の経済協力の枠組みは何か`,`APEC（アジア太平洋経済協力）`,`日本やアメリカ・中国なども参加しています。`],
+  [7,`ニュージーランドで発電電力量の8割以上を占めるものは何か`,`再生可能エネルギー（水力・地熱など）`,`自然環境保護への意識が非常に高い国です。`],
+  [7,`日本の国土の総面積は約何万平方キロメートルか`,`約38万平方キロメートル`,`世界の約0.25%ですが、約1億2000万人が暮らしています。`],
+  [7,`日本の4つの大きな島を北から順に挙げると何か`,`北海道・本州・四国・九州`,`これらに多くの離島を加えて日本列島が成り立っています。`],
+  [7,`日本の都道府県は全部でいくつあるか`,`47都道府県`,`1都（東京）1道（北海道）2府（大阪・京都）43県です。`],
+  [7,`日本の東西南北の端の島をそれぞれ何というか（東端・西端）`,`南鳥島（東端）・与那国島（西端）`,`北端は択捉島、南端は沖ノ鳥島です。`],
+  [7,`日本の最北端の島（北方領土を含む）と最南端の島はそれぞれ何か`,`択捉島（北端）・沖ノ鳥島（南端）`,`沖ノ鳥島は排他的経済水域を守るために護岸工事されています。`],
+  [7,`日本列島が世界でも有数の地震・火山国である理由は何か`,`4つのプレートがぶつかり合う場所にあるため`,`太平洋・フィリピン海・ユーラシア・北アメリカの4プレートです。`],
+  [7,`日本の川の長さや流れが大陸の川と比べて持つ特徴は何か`,`短くて流れが急（急流）`,`中央に高い山脈が走り海までの距離が短いためです。`],
+  [7,`日本の山地の麓に川が土砂を積もらせてできた扇形の地形を何というか`,`扇状地`,`水はけが良く果樹園などに利用されることが多いです。`],
+  [7,`川の河口付近に細かな泥や砂が積もってできた平地を何というか`,`三角州（デルタ）`,`水田や都市として利用されやすい地形です。`],
+  [7,`日本の太平洋側と日本海側の気候の違いを生み出す主な要因は何か`,`季節風と中央の山脈`,`冬は北西季節風が日本海側に大雪を降らせます。`],
+  [7,`日本の沖縄県や小笠原諸島が属する、冬でも暖かい気候区分は何か`,`亜熱帯（南西諸島の気候）`,`サンゴ礁やマングローブが見られます。`],
+  [7,`日本の瀬戸内海沿岸（瀬戸内式気候）の降水量の季節的特徴は何か`,`1年を通じて雨が少なく温暖`,`中国山地と四国山地に季節風が遮られるためです。`],
+  [7,`日本の北海道以外の多くの地域で6〜7月ごろに長雨が続く時期を何というか`,`梅雨（つゆ）`,`オホーツク海気団と小笠原気団がぶつかる梅雨前線によるものです。`],
+  [7,`日本の「北方領土」を構成する4つの島をすべて挙げると何か`,`択捉島・国後島・色丹島・歯舞群島`,`日本固有の領土ですが現在はロシアに占領されています。`],
+  [7,`日本と韓国の間で領有権をめぐり問題となっている島根県の島を何というか`,`竹島`,`日本の固有の領土ですが韓国が不法占拠しています。`],
+  [7,`沖縄県の西方にあり中国が領有権を主張している日本の固有の領土は何か`,`尖閣諸島`,`東シナ海の資源や位置の重要性から注目されています。`],
+  [7,`日本の標準時（東経135度）とイギリスのロンドン（経度0度）で日本が正午のときロンドンは何時か`,`同日の午前3時`,`時差9時間、日本が進んでいるため9時間引きます。`],
+  [7,`日本の都道府県のうち、面積が最も大きい県（都道府県）はどこか`,`北海道（県では岩手県）`,`北海道は約8.3万平方kmで日本の約22%を占めます。`],
+  [7,`日本の都道府県のうち、面積が最も小さい県はどこか`,`香川県`,`四国の北東部にあり「うどん県」としても親しまれています。`],
+  [7,`日本の都道府県で、海に面していない内陸県はいくつあるか`,`8県`,`栃木・群馬・埼玉・山梨・長野・岐阜・滋賀・奈良の8県です。`],
+  [7,`日本の7つの地方区分（北海道・東北・関東・中部・近畿・中国四国・九州）のうち、富士山があるのはどの地方か`,`中部地方`,`山梨県と静岡県にまたがる日本最高峰（3776m）です。`],
+  [7,`日本で最も長い川と、流域面積が最も広い川はそれぞれ何か`,`信濃川（長さ）・利根川（流域面積）`,`信濃川は新潟・長野、利根川は関東平野を流れます。`],
+  [7,`日本で最も面積が大きい湖はどこか`,`琵琶湖（滋賀県）`,`日本最古の古代湖の一つでもあります。`],
+  [7,`日本の周辺を流れる2つの暖流と2つの寒流のうち、日本海側を北上する暖流は何か`,`対馬海流`,`日本海側の冬の雪の水蒸気源にもなります。`],
+  [7,`日本の東北地方の太平洋側で、夏に冷たく湿った北東風が吹き農作物に冷害をもたらす風を何というか`,`やませ`,`親潮の上を通って吹く冷たい風です。`],
+  [7,`日本の都市部でアスファルトや空調の排熱により周辺より気温が高くなる現象を何というか`,`ヒートアイランド現象`,`熱帯夜の増加などの原因になっています。`],
+  [7,`日本で自然災害（地震・台風・豪雨）から命を守るために自治体などが作成する地図を何というか`,`ハザードマップ`,`避難場所や浸水想定区域を確認できます。`],
+  [7,`日本が周囲の広い海を生かして研究・開発を進めている未来の資源には何があるか`,`メタンハイドレート・海底熱水鉱床`,`「燃える氷」とも呼ばれる海底資源です。`]
+];
+
+// ===== 30 HARRY POTTER QUIZZES WITH SECRET LORE REWARDS =====
+const HP_QUIZ = [
+  { q:`ハリー・ポッターがホグワーツ特急に乗るために通り抜ける駅のプラットフォームは何番線？`, c:[`9と3/4番線`,`7と1/2番線`,`10と1/4番線`,`13番線`], a:0,
+    exp:`ロンドンのキングズ・クロス駅の9番線と10番線の間の壁を通り抜けます。`,
+    trivia:`【裏設定】作者J.K.ローリングは最初、駅を「ユーストン駅」と思い込んで書いてしまい、後からキングズ・クロス駅に合うよう設定を微調整したという逸話があります！` },
+  { q:`グリフィンドール寮の「組み分け前の共通の合い言葉」として第1巻で最初に登場したのは？`, c:[`カプト・ドラコニス（竜の頭）`,`フォーチュナ・マヨール`,`フェリックス・フェリシス`,`ミモザ・ミンブルス`], a:0,
+    exp:`太った婦人の肖像画の前でパーシー・ウィーズリーが唱えた最初の合い言葉です。`,
+    trivia:`【裏設定】『アズカバンの囚人』で太った婦人が逃げたあとに見張りを務めた「カドガン卿」は、毎日2回も合い言葉を変えて生徒を大混乱させました。` },
+  { q:`ハリーの杖の芯に使われている魔法生物の素材はどれ？`, c:[`不死鳥（フォークス）の尾羽`,`ユニコーンのたてがみ`,`ドラゴンの心臓の琴線`,`セストラルの尾の毛`], a:0,
+    exp:`ダンブルドアが飼っている不死鳥フォークスの羽が2本あり、もう1本はヴォルデモートの杖に入っています。`,
+    trivia:`【裏設定】オリバンダーの店には「ヒイラギと不死鳥の尾羽」の杖が長年誰にも選ばれず残っており、ハリーが触れた瞬間に赤い火花が散りました。` },
+  { q:`クィディッチの試合で捕まえると150点が入り、試合終了となる金色のボールは？`, c:[`スニッチ`,`ブラッジャー`,`クアッフル`,`ビーター`], a:0,
+    exp:`シーカーが金のスニッチを捕まえるまで何時間でも、時には何日も試合が続きます。`,
+    trivia:`【裏設定】スニッチには「肉の記憶」という魔法がかかっており、最初に素手で触れた人物を覚えているため、製造職人さえ素手で触れないルールがあります。` },
+  { q:`ハーマイオニー・グレンジャーの両親のマグル界での職業は？`, c:[`歯医者`,`弁護士`,`図書館司書`,`小学校の先生`], a:0,
+    exp:`両親はどちらもマグルの歯科医で、娘が魔女であることをとても誇りに思っていました。`,
+    trivia:`【裏設定】『謎のプリンス』でスラグホーン先生のパーティーに行った際、ハーマイオニーは両親が歯医者であることを話しています。お菓子好きのウィーズリー家には驚かれました。` },
+  { q:`ロン・ウィーズリーが1年生のときに乗っていたホグワーツ特急でハリーと分け合ったお菓子で、ハリーが「当たり」を引いたカードは誰？`, c:[`アルバス・ダンブルドア`,`マーリン`,`ゴドリック・グリフィンドール`,`ニコラス・フラメル`], a:0,
+    exp:`蛙チョコレートのおまけのカードで、ダンブルドアは「写真からいなくなる」のが特徴でした。`,
+    trivia:`【裏設定】ダンブルドア自身、「魔法省の切手や蛙チョコのカードからさえ消されなければ、他の名誉はどうでもいい」と冗談を言ったことがあります。` },
+  { q:`ホグワーツ魔法魔術学校のモットー「Draco dormiens nunquam titillandus」の意味は？`, c:[`眠れるドラゴンをくすぐるな`,`魔法は勇気ある者に宿る`,`知恵こそ最強の盾なり`,`星々は真実を語る`], a:0,
+    exp:`ラテン語で「眠れるドラゴンをくすぐるな（＝危険なものをわざわざ起こすな）」という意味です。`,
+    trivia:`【裏設定】J.K.ローリングは、他の学校の校訓のように高尚な言葉ではなく「実用的な警告」にしたくてこのおかしなラテン語を選んだそうです！` },
+  { q:`ホグワーツの4寮のうち、寮の創始者が「ロウェナ」なのはどの寮？`, c:[`レイブンクロー`,`ハッフルパフ`,`グリフィンドール`,`スリザリン`], a:0,
+    exp:`ロウェナ・レイブンクローは知性と機知を重んじた偉大な魔女です。`,
+    trivia:`【裏設定】レイブンクロー寮の談話室に入るには合い言葉ではなく「なぞなぞ（哲学的な問い）」に答えなければなりません！` },
+  { q:`ホグズミード村で一番人気の、温かくほんのりバタースコッチの味がする魔法界の飲み物は？`, c:[`バタービール`,`ファイアー・ウイスキー`,`かぼちゃジュース`,`ポリジュース薬`], a:0,
+    exp:`三本の箒などで飲まれる、子どもも飲める微アルコール（屋敷しもべ妖精には強い）の定番ドリンクです。`,
+    trivia:`【裏設定】映画の『三本の箒』でハリーたちが飲んでいた泡は、実は「溶かしたマシュマロ」や「キャラメル風クリーム」などを組み合わせて作られていたそうです。` },
+  { q:`飲んだ者にその日1日、思い通りの幸運をもたらす金色の魔法薬は？`, c:[`フェリックス・フェリシス（幸運の液体）`,`アモルテンシア（惚れ薬）`,`ベリタセラム（真実薬）`,`夢うつつ薬`], a:0,
+    exp:`「液体運」とも呼ばれ、作り方が極めて難しく飲みすぎると危険な毒にもなります。`,
+    trivia:`【裏設定】作者によると、クィディッチの公式試合でフェリックス・フェリシスを飲むことは完全なドーピング（禁止薬物）とされています！` },
+  { q:`ハリーがハグリッドから11歳の誕生日に贈られたシロフクロウの名前は？`, c:[`ヘドウィグ`,`エロール`,`ピッグウィジョン`,`ヘルメス`], a:0,
+    exp:`ハリーが『魔法史』の本の中で見つけた名前から名付けました。`,
+    trivia:`【裏設定】映画の撮影では、実は1羽のメスの名前「ヘドウィグ」を演じるために、なんと7羽もの白いオスフクロウ（メスのほうが柄が多いため純白のオスを使用）が交替で出演していました！` },
+  { q:`「名前を言ってはいけないあの人」の本名は？`, c:[`トム・マールヴォロ・リドル`,`ゲラート・グリンデルバルド`,`バチルダ・バグショット`,`フィニアス・ナイジェラス`], a:0,
+    exp:`「TOM MARVOLO RIDDLE」の文字を並べ替えると「I AM LORD VOLDEMORT」になります。`,
+    trivia:`【裏設定】日本語訳ではアナグラムを成立させるため、ミドルネームをそのまま残しつつ「私はヴォルデモート卿だ」と解説される工夫がされています！` },
+  { q:`「忍びの地図」に隠された地図を表示させるための呪文は？`, c:[`われ、悪事をたくらむ者なり（我ここに誓う、悪事をなすことを）`,`ルーモス・マキシマ`,`アロホモラ`,`いたずら完了`], a:0,
+    exp:`「I solemnly swear that I am up to no good」と唱えて杖で叩くと地図が現れます。`,
+    trivia:`【裏設定】忍びの地図を作った4人「ムーニー・ワームテール・パッドフット・プロングズ」は、なんと全員が学生時代に無登録のア二メーガスや人狼だった仲間たちです！` },
+  { q:`ホグワーツの階段が動く回数について、ハリーが1年生のときに感じた特徴は？`, c:[`金曜日になると違う場所へつながることがある`,`満月の夜だけ逆回りになる`,`スリザリン生の前では止まる`,`100段ごとにワープする`], a:0,
+    exp:`全部で142ある階段は、気分屋だったり、途中だけ消えたりする仕掛けがあります。`,
+    trivia:`【裏設定】ホグワーツ城内には「ふりをしているドア（実はただの壁）」もあり、お願いしないと開かないドアまで存在します！` },
+  { q:`ハッフルパフ寮の談話室はホグワーツ城のどのあたりにある？`, c:[`地下の厨房のすぐ近く`,`天文塔のてっぺん`,`湖の底のダンジョン`,`禁じられた森の境目`], a:0,
+    exp:`台所の近くの樽の山を特定のリズムで叩くと入口が開きます。`,
+    trivia:`【裏設定】間違った樽やリズムで叩くと、お酢が頭から浴びせられるというユニークで平和的な防御システムが仕掛けられています！` },
+  { q:`ハリーの守護霊（パトローナス）の姿は何の動物？`, c:[`牡鹿（スタッグ）`,`カワウソ`,`不死鳥`,`ジャック・ラッセル・テリア`], a:0,
+    exp:`父ジェームズ・ポッターのア二メーガスと同じ「牡鹿（プロングズ）」です。`,
+    trivia:`【裏設定】ロンの守護霊は「ジャック・ラッセル・テリア（キツネ狩り用の犬）」で、ハーマイオニーの守護霊は「カワウソ（作者ローリングの好きな動物）」です！` },
+  { q:`「死の秘宝」の3つのアイテムとは、ニワトコの杖・透明マントとあと1つは？`, c:[`蘇りの石`,`賢者の石`,`憂いの篩（ペンシーブ）`,`逆転時計（タイムターナー）`], a:0,
+    exp:`ペベレル三兄弟が死神から授かったとされる3つの強力な魔法道具です。`,
+    trivia:`【裏設定】映画の「三人兄弟の物語」の影絵アニメーションは、日本の伝統的な影絵や切り絵の技法にも通じる美しい演出で高く評価されました。` },
+  { q:`魔法省への来客用の秘密の入口は、ロンドンの古い赤い電話ボックスで何という番号をダイヤルする？`, c:[`62442`,`93493`,`77777`,`10000`], a:0,
+    exp:`電話のキーパッドで「6-2-4-4-2」と押すと文字盤の「M-A-G-I-C」に対応しています！`,
+    trivia:`【裏設定】英語の電話のボタン配置（2=ABC, 3=DEF, 4=GHI, 6=MNO）で62442がぴったり「MAGIC」のスペルになるという超マニアックなギミックです！` },
+  { q:`屋敷しもべ妖精を解放するために主人が与えなければならないものは？`, c:[`衣服（靴下など）`,`金のガリオン貨`,`杖`,`署名入りの羊皮紙`], a:0,
+    exp:`主人が手ずから服を渡すことで、その妖精は自由の身になります。`,
+    trivia:`【裏設定】ドビーが自由になったあと「靴下コレクション」に目覚め、左右バラバラの派手な靴下を履くのが趣味になったのは有名な愛らしい裏話です！` },
+  { q:`ホグワーツ城の地下牢（ダンジョン）を談話室に持つ寮はどこ？`, c:[`スリザリン`,`グリフィンドール`,`レイブンクロー`,`ハッフルパフ`], a:0,
+    exp:`黒い湖の水面下に位置するため、部屋の中には緑がかった神秘的な光が差し込みます。`,
+    trivia:`【裏設定】スリザリンの談話室の窓からは、なんと湖に住む巨大イカや人魚が泳ぐ姿が見えることがあります！` },
+  { q:`魔法界の通貨で「1ガリオン＝17シックル」ですが、「1シックル」は何クヌート？`, c:[`29クヌート`,`10クヌート`,`50クヌート`,`100クヌート`], a:0,
+    exp:`17や29という素数を使った、マグルには計算しにくい魔法界らしい通貨単位です。`,
+    trivia:`【裏設定】作者は「マグルの古い10進法じゃない英国通貨（ポンド・シリング・ペンス）の複雑さをからかうために、わざと17と29という素数にした」と明かしています！` },
+  { q:`人の一番恐れるものに姿を変える闇の生物で、「リディクラス」の呪文で笑える姿に変えて退治するのは？`, c:[`ボガート（まね妖怪）`,`ディメンター（吸魂鬼）`,`ヒッポグリフ`,`スフィンクス`], a:0,
+    exp:`笑いの力で撃退する生物なので、おかしな姿を思い浮かべることが鍵です。`,
+    trivia:`【裏設定】ハーマイオニーにとってのボガートは「マクゴナガル先生に『全教科不合格よ！』と言われる姿」、ロンにとっては「巨大なクモ」でした。` },
+  { q:`「死を見たことがある者」にしか姿が見えない、羽の生えた馬のような魔法生物は？`, c:[`セストラル`,`ユニコーン`,`ペガサス`,`アブラクサン`], a:0,
+    exp:`不吉と誤解されがちですが、実はとても賢く忠実でホグワーツの馬車を引いています。`,
+    trivia:`【裏設定】第4巻『炎のゴブレット』の最後でハリーがまだセストラルが見えなかったのは、「セドリックの死を心から実感し理解する前だったから」と作者が説明しています！` },
+  { q:`グリンゴッツ魔法銀行の警備や金庫の管理を担当している種族は？`, c:[`小鬼（ゴブリン）`,`トロール`,`ケンタウルス`,`巨人`], a:0,
+    exp:`非常に頭脳明晰で、自分たちが作った宝物は「買い主が死んだら返すもの」という独自の所有観を持ちます。`,
+    trivia:`【裏設定】グリンゴッツの入口の詩には「欲張り者よ、警告する。自分の物でないものを奪おうとすれば相応の報いを受ける」と彫られています。` },
+  { q:`ハーマイオニーが3年生のときに全授業を受けるためにマクゴナガル先生から借りた魔法道具は？`, c:[`逆転時計（タイムターナー）`,`みぞの鏡`,`隠し目`,`全問正解の羽ペン`], a:0,
+    exp:`小さな砂時計のペンダントで、1回まわすと1時間過去へ戻ることができます。`,
+    trivia:`【裏設定】第5巻『不死鳥の騎士団』の神秘部の戦いで棚が壊れた際、魔法省にあったタイムターナーはすべて破壊されたという設定になっています（矛盾防止のため！）。` },
+  { q:`呪文「エクスペリアームス」の効果は何か？`, c:[`相手の杖や武器を弾き飛ばす（武装解除）`,`相手を石のように固める`,`物を空中に浮かせる`,`傷を治す`], a:0,
+    exp:`スネイプ先生が決闘クラブで披露し、後にハリーの「得意技（代名詞）」になりました。`,
+    trivia:`【裏設定】最終決戦でもハリーはこの基本的な「武装解除の呪文」だけでヴォルデモートと渡り合い、「殺さない強さ」を貫きました！` },
+  { q:`「ハリー・ポッター」の誕生日と作者J.K.ローリングの誕生日の共通点は？`, c:[`どちらも7月31日`,`どちらも9月1日`,`どちらも12月25日`,`どちらも10月31日`], a:0,
+    exp:`主人公ハリー・ポッターの誕生日は1980年7月31日、作者も7月31日生まれです。`,
+    trivia:`【裏設定】7月31日はシリーズの中でとても特別な日で、ハリーが11歳の誕生日にハグリッドから「君は魔法使いだ」と告げられた記念すべき日でもあります！` },
+  { q:`ホグワーツの校庭の番人で、半巨人の心優しい人物ルビウス・ハグリッドが最初に飼っていた三つ首の犬の名前は？`, c:[`フラッフィー`,`ノーバート`,`アラゴグ`,`ファング`], a:0,
+    exp:`賢者の石への落とし戸を守るため、音楽を聞くと眠ってしまう巨大な三つ首犬です。`,
+    trivia:`【裏設定】ハグリッドは「ギリシャの男（グリーク）」からフラッフィーを買ったと言っていますが、ギリシャ神話の冥界の番犬ケルベロスがモデルです！` },
+  { q:`ホグワーツの薬草学の先生で、ハッフルパフ寮の寮監でもあるのは誰？`, c:[`ポモーナ・スプラウト先生`,`フィリウス・フリットウィック先生`,`セブルス・スネイプ先生`,`シビル・トレローニー先生`], a:0,
+    exp:`マンドレイクの育て方を教え、ホグワーツの戦いでも危険な植物で校庭を守りました。`,
+    trivia:`【裏設定】ネビル・ロングボトムは在学中ずっと魔法が苦手でしたが、実はスプラウト先生の薬草学だけは最初から天才的で、卒業後はホグワーツの薬草学教授になります！` },
+  { q:`ロンのお兄さんである双子（フレッドとジョージ）がダイアゴン横丁93番地に開いた大人気のお店の名前は？`, c:[`ウィーズリー・ウィザード・ウィーズ（WWW）`,`ゾンコのいたずら専門店`,`ハニーデュークス`,`フローリッシュ・アンド・ブロッツ`], a:0,
+    exp:`「サボりお菓子」や「気絶キャンデー」など画期的ないたずらグッズで大大大成功しました。`,
+    trivia:`【裏設定】実はこのお店の開業資金1000ガリオンは、三大魔法学校対抗試合で優勝したハリーが「みんなの笑顔が必要だ」と双子に全額譲った優勝賞金でした！` }
+];
+
+// Verify exact counts
+// Build flat questions array with IDs
+const QUESTIONS = RAW_Q.map((item, idx) => ({
+  id: idx,
+  ch: item[0],
+  q: item[1],
+  a: item[2],
+  exp: item[3]
+}));
+
+// ===== STATE MANAGEMENT =====
+const DEFAULT_STATE = {
+  house: `gryffindor`,
+  answerMode: `choice`, // 'choice' | 'flash'
+  points: 0,
+  streak: 0,
+  clearedIds: [],
+  wrongIds: [],
+  unlockedTrivia: []
+};
+let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+let session = {
+  mode: `random`, // 'random' | 'order' | 'wrong' | 'hp'
+  queue: [],
+  cursor: 0,
+  answeredSinceHp: 0,
+  currentIsHp: false,
+  currentHpIdx: -1,
+  locked: false,
+  currentChoices: [],
+  correctChoiceIdx: 0
+};
+
+// ===== INIT & PERSISTENCE =====
+async function initApp() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        appState = {
+          house: saved.house || `gryffindor`,
+          answerMode: saved.answerMode || `choice`,
+          points: Number(saved.points) || 0,
+          streak: Number(saved.streak) || 0,
+          clearedIds: Array.isArray(saved.clearedIds) ? saved.clearedIds : [],
+          wrongIds: Array.isArray(saved.wrongIds) ? saved.wrongIds : [],
+          unlockedTrivia: Array.isArray(saved.unlockedTrivia) ? saved.unlockedTrivia : []
+        };
+      }
+    }
+  } catch (e) {
+    // Fallback cleanly if shim not present
+  }
+  applyHouseTheme(appState.house);
+  setAnswerMode(appState.answerMode, true);
+  renderHome();
+  if (window.lucide && typeof window.lucide.createIcons === `function`) {
+    window.lucide.createIcons();
+  }
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+async function saveState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      await window.notebookAppApi.setAppState(appState);
+    }
+  } catch (e) {
+    // Ignore transient save error
+  }
+}
+
+function getWizardRank(pts) {
+  if (pts >= 3500) return `伝説の魔法使い`;
+  if (pts >= 2200) return `ホグワーツ教授`;
+  if (pts >= 1200) return `闇祓い（オーラー）`;
+  if (pts >= 600)  return `首席（ヘッドボーイ/ガール）`;
+  if (pts >= 250)  return `監督生（プリフェクト）`;
+  if (pts >= 80)   return `2年生`;
+  return `見習い1年生`;
+}
+
+function applyHouseTheme(house) {
+  appState.house = house;
+  document.body.setAttribute(`data-house`, house);
+  const hudCrest = document.getElementById(`hud-crest`);
+  if (hudCrest) hudCrest.innerHTML = getCrestSvg(house);
+  const label = document.getElementById(`selected-house-label`);
+  if (label && HOUSE_META[house]) {
+    label.textContent = `選択中: ${HOUSE_META[house].name}`;
+  }
+  updateHud();
+}
+
+function selectHouse(house) {
+  applyHouseTheme(house);
+  renderHouseGrid();
+  saveState();
+}
+
+function setAnswerMode(mode, skipSave) {
+  appState.answerMode = mode;
+  const bChoice = document.getElementById(`style-choice`);
+  const bFlash = document.getElementById(`style-flash`);
+  if (bChoice) bChoice.classList.toggle(`active`, mode === `choice`);
+  if (bFlash) bFlash.classList.toggle(`active`, mode === `flash`);
+  if (!skipSave) saveState();
+}
+
+function updateHud() {
+  const rankEl = document.getElementById(`hud-rank`);
+  const ptsEl = document.getElementById(`stat-pts`);
+  const strEl = document.getElementById(`stat-streak`);
+  const clrEl = document.getElementById(`stat-cleared`);
+  const wrgEl = document.getElementById(`wrong-count`);
+  const trvEl = document.getElementById(`trivia-unlocked-count`);
+  const houseName = HOUSE_META[appState.house] ? HOUSE_META[appState.house].name : `グリフィンドール`;
+  if (rankEl) rankEl.textContent = `${getWizardRank(appState.points)} ・ ${houseName}`;
+  if (ptsEl) ptsEl.textContent = String(appState.points);
+  if (strEl) strEl.textContent = String(appState.streak);
+  if (clrEl) clrEl.textContent = String(appState.clearedIds.length);
+  if (wrgEl) wrgEl.textContent = String(appState.wrongIds.length);
+  if (trvEl) trvEl.textContent = String(appState.unlockedTrivia.length);
+}
+
+function renderHouseGrid() {
+  const grid = document.getElementById(`house-grid`);
+  if (!grid) return;
+  const keys = [`gryffindor`, `slytherin`, `ravenclaw`, `hufflepuff`];
+  grid.innerHTML = keys.map(k => {
+    const m = HOUSE_META[k];
+    const sel = appState.house === k ? ` selected` : ``;
+    return `<button type="button" class="house-btn${sel}" onclick="selectHouse('${k}')">
+      <div class="house-crest">${getCrestSvg(k)}</div>
+      <div>
+        <span class="house-name" style="color:${m.color}">${m.name}</span>
+        <span class="house-trait">${m.trait}</span>
+      </div>
+    </button>`;
+  }).join(``);
+}
+
+function renderChapterGrid() {
+  const grid = document.getElementById(`chapter-grid`);
+  if (!grid) return;
+  const clearedSet = new Set(appState.clearedIds);
+  grid.innerHTML = CHAPTERS.map(ch => {
+    const list = QUESTIONS.filter(q => q.ch === ch.id);
+    const done = list.filter(q => clearedSet.has(q.id)).length;
+    const pct = list.length ? Math.round((done / list.length) * 100) : 0;
+    return `<button type="button" class="chapter-card" onclick="startQuiz('order', ${ch.id})">
+      <div class="chapter-top">
+        <span class="chapter-num">${done} / ${list.length} 問クリア</span>
+        <span class="chapter-pct">${pct}%</span>
+      </div>
+      <div class="chapter-name">${ch.title}</div>
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+    </button>`;
+  }).join(``);
+}
+
+function renderTriviaDrawer() {
+  const box = document.getElementById(`trivia-drawer`);
+  if (!box) return;
+  const unlocked = new Set(appState.unlockedTrivia);
+  box.innerHTML = HP_QUIZ.map((hp, i) => {
+    const ok = unlocked.has(i);
+    if (!ok) {
+      return `<div class="trivia-item locked">
+        <div class="trivia-item-head"><span>TRIVIA #${String(i + 1).padStart(2, `0`)}</span><span>未解放</span></div>
+        <div style="font-size:var(--label-size);color:var(--on-surface-variant)">ハリポタクイズ「${hp.q.slice(0, 16)}…」に正解すると解放！</div>
+      </div>`;
+    }
+    return `<div class="trivia-item">
+      <div class="trivia-item-head"><span>TRIVIA #${String(i + 1).padStart(2, `0`)}</span><span>解放済み</span></div>
+      <div style="font-weight:700;color:var(--on-surface)">${hp.q} → ${hp.c[hp.a]}</div>
+      <div style="color:var(--on-primary-container);font-size:var(--body-size)">${hp.trivia}</div>
+    </div>`;
+  }).join(``);
+}
+
+function renderHome() {
+  updateHud();
+  renderHouseGrid();
+  renderChapterGrid();
+  renderTriviaDrawer();
+  const btnWrong = document.getElementById(`btn-review-wrong`);
+  if (btnWrong) btnWrong.disabled = appState.wrongIds.length === 0;
+}
+
+function toggleTriviaView() {
+  const box = document.getElementById(`trivia-drawer`);
+  if (!box) return;
+  box.classList.toggle(`view-hidden`);
+}
+
+function handleResetProgress(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.innerHTML = `<i data-lucide="alert-triangle" style="width:16px;height:16px"></i> 本当にリセットする？（もう一度タップ）`;
+    if (window.lucide) window.lucide.createIcons();
+    setTimeout(() => {
+      if (btn.dataset.armed === `true`) {
+        btn.dataset.armed = `false`;
+        btn.innerHTML = `<i data-lucide="trash-2" style="width:16px;height:16px"></i> 記録をリセット`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }, 4000);
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.innerHTML = `<i data-lucide="trash-2" style="width:16px;height:16px"></i> 記録をリセット`;
+  appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  applyHouseTheme(appState.house);
+  setAnswerMode(appState.answerMode, true);
+  saveState();
+  renderHome();
+  if (window.lucide) window.lucide.createIcons();
+}
+
+// ===== QUIZ ENGINE =====
+function shuffleArr(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
+function startQuiz(mode, startChapter) {
+  session.mode = mode;
+  session.cursor = 0;
+  session.answeredSinceHp = 0;
+  if (mode === `random`) {
+    // Prioritize uncleared first, then rest shuffled
+    const clearedSet = new Set(appState.clearedIds);
+    const uncleared = shuffleArr(QUESTIONS.filter(q => !clearedSet.has(q.id)).map(q => q.id));
+    const cleared = shuffleArr(QUESTIONS.filter(q => clearedSet.has(q.id)).map(q => q.id));
+    session.queue = uncleared.concat(cleared);
+  } else if (mode === `order`) {
+    const ch = typeof startChapter === `number` ? startChapter : 0;
+    const head = QUESTIONS.filter(q => q.ch >= ch).map(q => q.id);
+    const tail = QUESTIONS.filter(q => q.ch < ch).map(q => q.id);
+    session.queue = head.concat(tail);
+  } else if (mode === `wrong`) {
+    if (appState.wrongIds.length === 0) return;
+    session.queue = shuffleArr(appState.wrongIds);
+  }
+  showView(`quiz`);
+  renderCurrentQuestion();
+}
+
+function startHpOnlyQuiz() {
+  session.mode = `hp`;
+  session.cursor = 0;
+  const unlockedSet = new Set(appState.unlockedTrivia);
+  const locked = shuffleArr(HP_QUIZ.map((_, i) => i).filter(i => !unlockedSet.has(i)));
+  const done = shuffleArr(HP_QUIZ.map((_, i) => i).filter(i => unlockedSet.has(i)));
+  session.queue = locked.concat(done);
+  showView(`quiz`);
+  renderCurrentQuestion();
+}
+
+function showView(name) {
+  const home = document.getElementById(`view-home`);
+  const quiz = document.getElementById(`view-quiz`);
+  if (!home || !quiz) return;
+  if (name === `quiz`) {
+    home.classList.add(`view-hidden`);
+    quiz.classList.remove(`view-hidden`);
+  } else {
+    quiz.classList.add(`view-hidden`);
+    home.classList.remove(`view-hidden`);
+    renderHome();
+  }
+}
+
+function goHome() {
+  showView(`home`);
+  if (window.lucide) window.lucide.createIcons();
+}
+
+function buildGeoChoices(qObj) {
+  const sameChap = QUESTIONS.filter(x => x.ch === qObj.ch && x.a !== qObj.a);
+  const others = QUESTIONS.filter(x => x.ch !== qObj.ch && x.a !== qObj.a);
+  const pool = shuffleArr(sameChap).concat(shuffleArr(others));
+  const picked = [];
+  const seen = new Set([qObj.a]);
+  for (let i = 0; i < pool.length && picked.length < 3; i++) {
+    if (!seen.has(pool[i].a)) {
+      seen.add(pool[i].a);
+      picked.push(pool[i].a);
+    }
+  }
+  const all = shuffleArr([qObj.a].concat(picked));
+  return { list: all, correctIdx: all.indexOf(qObj.a) };
+}
+
+function renderCurrentQuestion() {
+  session.locked = false;
+  const fb = document.getElementById(`feedback-container`);
+  if (fb) { fb.innerHTML = ``; fb.classList.add(`view-hidden`); }
+
+  // Decide if this turn is a surprise HP bonus quiz (every 6 geo questions in random/order mode)
+  let isHp = session.mode === `hp`;
+  if (!isHp && session.mode !== `wrong` && session.answeredSinceHp >= 6) {
+    isHp = true;
+  }
+  session.currentIsHp = isHp;
+
+  const badge = document.getElementById(`quiz-chapter-badge`);
+  const progTxt = document.getElementById(`quiz-progress-text`);
+  const progBar = document.getElementById(`quiz-progress-bar`);
+  const qLabel = document.getElementById(`quiz-q-label`);
+  const qText = document.getElementById(`quiz-question`);
+  const choicesEl = document.getElementById(`choices-container`);
+  const flashEl = document.getElementById(`flash-container`);
+  const btnRev = document.getElementById(`btn-reveal-answer`);
+  const judgeRow = document.getElementById(`flash-judge-row`);
+
+  if (isHp) {
+    let hpIdx;
+    if (session.mode === `hp`) {
+      hpIdx = session.queue[session.cursor % session.queue.length];
+    } else {
+      const unlockedSet = new Set(appState.unlockedTrivia);
+      const locked = HP_QUIZ.map((_, i) => i).filter(i => !unlockedSet.has(i));
+      const pool = locked.length > 0 ? locked : HP_QUIZ.map((_, i) => i);
+      hpIdx = pool[Math.floor(Math.random() * pool.length)];
+      session.answeredSinceHp = 0;
+    }
+    session.currentHpIdx = hpIdx;
+    const hp = HP_QUIZ[hpIdx];
+    const shuffledMap = shuffleArr([0, 1, 2, 3]);
+    session.currentChoices = shuffledMap.map(i => hp.c[i]);
+    session.correctChoiceIdx = shuffledMap.indexOf(hp.a);
+
+    if (badge) {
+      badge.textContent = `息抜き魔法界クイズ ★正解で裏設定伝授`;
+      badge.classList.add(`hp-badge`);
+    }
+    if (progTxt) progTxt.textContent = session.mode === `hp` ? `${(session.cursor % HP_QUIZ.length) + 1} / ${HP_QUIZ.length}` : `BONUS QUIZ`;
+    if (progBar) progBar.style.width = session.mode === `hp` ? `${Math.round((((session.cursor % HP_QUIZ.length) + 1) / HP_QUIZ.length) * 100)}%` : `100%`;
+    if (qLabel) qLabel.textContent = `HARRY POTTER BONUS`;
+    if (qText) qText.textContent = hp.q;
+
+    if (flashEl) flashEl.classList.add(`view-hidden`);
+    if (choicesEl) {
+      choicesEl.classList.remove(`view-hidden`);
+      renderChoiceButtons(choicesEl, session.currentChoices);
+    }
+    return;
+  }
+
+  // Geography question
+  if (session.cursor >= session.queue.length) session.cursor = 0;
+  const qId = session.queue[session.cursor];
+  const qObj = QUESTIONS[qId];
+  const chMeta = CHAPTERS[qObj.ch];
+
+  if (badge) {
+    badge.textContent = chMeta.title;
+    badge.classList.remove(`hp-badge`);
+  }
+  if (progTxt) progTxt.textContent = `${session.cursor + 1} / ${session.queue.length}`;
+  if (progBar) progBar.style.width = `${Math.round(((session.cursor + 1) / session.queue.length) * 100)}%`;
+  if (qLabel) qLabel.textContent = `GEOGRAPHY Q.${qObj.id + 1}`;
+  if (qText) qText.textContent = qObj.q;
+
+  if (appState.answerMode === `choice`) {
+    const built = buildGeoChoices(qObj);
+    session.currentChoices = built.list;
+    session.correctChoiceIdx = built.correctIdx;
+    if (flashEl) flashEl.classList.add(`view-hidden`);
+    if (choicesEl) {
+      choicesEl.classList.remove(`view-hidden`);
+      renderChoiceButtons(choicesEl, built.list);
+    }
+  } else {
+    if (choicesEl) choicesEl.classList.add(`view-hidden`);
+    if (flashEl) flashEl.classList.remove(`view-hidden`);
+    if (btnRev) btnRev.classList.remove(`view-hidden`);
+    if (judgeRow) judgeRow.classList.add(`view-hidden`);
+  }
+}
+
+function renderChoiceButtons(container, list) {
+  const labels = [`A`, `B`, `C`, `D`];
+  container.innerHTML = list.map((txt, idx) => `
+    <button type="button" class="choice-btn" onclick="selectChoice(${idx})">
+      <span class="choice-key">${labels[idx]}</span>
+      <span>${txt}</span>
+    </button>
+  `).join(``);
+}
+
+function selectChoice(idx) {
+  if (session.locked) return;
+  session.locked = true;
+  const isCorrect = idx === session.correctChoiceIdx;
+  const btns = document.querySelectorAll(`#choices-container .choice-btn`);
+  btns.forEach((b, i) => {
+    b.disabled = true;
+    if (i === session.correctChoiceIdx) b.classList.add(`correct`);
+    else if (i === idx && !isCorrect) b.classList.add(`wrong`);
+  });
+
+  if (session.currentIsHp) {
+    const hp = HP_QUIZ[session.currentHpIdx];
+    let newlyUnlocked = false;
+    if (isCorrect) {
+      appState.points += 30;
+      appState.streak += 1;
+      if (!appState.unlockedTrivia.includes(session.currentHpIdx)) {
+        appState.unlockedTrivia.push(session.currentHpIdx);
+        newlyUnlocked = true;
+      }
+    } else {
+      appState.streak = 0;
+    }
+    updateHud();
+    saveState();
+    showFeedback(isCorrect, hp.c[hp.a], hp.exp, isCorrect ? hp.trivia : null, newlyUnlocked);
+    return;
+  }
+
+  // Geo update
+  const qId = session.queue[session.cursor];
+  const qObj = QUESTIONS[qId];
+  recordGeoOutcome(qObj.id, isCorrect);
+  session.answeredSinceHp += 1;
+  showFeedback(isCorrect, qObj.a, qObj.exp, null, false);
+}
+
+function revealFlashAnswer() {
+  const btnRev = document.getElementById(`btn-reveal-answer`);
+  const judgeRow = document.getElementById(`flash-judge-row`);
+  if (btnRev) btnRev.classList.add(`view-hidden`);
+  if (judgeRow) judgeRow.classList.remove(`view-hidden`);
+  const qId = session.queue[session.cursor];
+  const qObj = QUESTIONS[qId];
+  showFeedback(true, qObj.a, qObj.exp, null, false, true);
+}
+
+function judgeFlash(isCorrect) {
+  if (session.locked) return;
+  session.locked = true;
+  const judgeRow = document.getElementById(`flash-judge-row`);
+  if (judgeRow) judgeRow.classList.add(`view-hidden`);
+  const qId = session.queue[session.cursor];
+  const qObj = QUESTIONS[qId];
+  recordGeoOutcome(qObj.id, isCorrect);
+  session.answeredSinceHp += 1;
+  if (isCorrect) {
+    nextQuestion();
+  } else {
+    showFeedback(false, qObj.a, qObj.exp, null, false);
+  }
+}
+
+function recordGeoOutcome(qId, isCorrect) {
+  if (isCorrect) {
+    appState.streak += 1;
+    const bonus = appState.streak >= 5 ? 5 : 0;
+    appState.points += 10 + bonus;
+    if (!appState.clearedIds.includes(qId)) appState.clearedIds.push(qId);
+    appState.wrongIds = appState.wrongIds.filter(id => id !== qId);
+  } else {
+    appState.streak = 0;
+    if (!appState.wrongIds.includes(qId)) appState.wrongIds.push(qId);
+  }
+  updateHud();
+  saveState();
+}
+
+function showFeedback(isCorrect, answerText, expText, triviaText, newlyUnlocked, previewOnly) {
+  const fb = document.getElementById(`feedback-container`);
+  if (!fb) return;
+  const ch = CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)];
+  const msg = isCorrect
+    ? ch.praise[Math.floor(Math.random() * ch.praise.length)]
+    : ch.encourage[Math.floor(Math.random() * ch.encourage.length)];
+  const cls = isCorrect ? `is-correct` : `is-wrong`;
+  const verdict = previewOnly ? `答えと解説を確認しよう` : (isCorrect ? `正解！ナイス魔法！` : `おしい！あと一歩！`);
+  const verdictCls = isCorrect ? `ok` : `ng`;
+
+  const triviaBlock = triviaText ? `
+    <div class="trivia-reward">
+      <div class="trivia-reward-title">★ ご褒美トリビア伝授 ${newlyUnlocked ? `(図鑑に新しく登録！)` : `(解放済み)`}</div>
+      <div>${triviaText}</div>
+    </div>` : ``;
+
+  const nextBtnHtml = previewOnly ? `` : `
+    <div class="quiz-next-row">
+      <button type="button" class="btn btn-primary" onclick="nextQuestion()">
+        次の問題へ <i data-lucide="arrow-right" style="width:18px;height:18px"></i>
+      </button>
+    </div>`;
+
+  fb.innerHTML = `
+    <div class="feedback-card ${cls}">
+      <div class="char-stage">
+        <div class="char-svg-wrap ${isCorrect ? `cheer` : ``}">${getCharSvg(ch.id, isCorrect)}</div>
+        <span class="char-name-tag">${ch.name}</span>
+      </div>
+      <div class="feedback-body">
+        <p class="feedback-verdict ${verdictCls}">${verdict}</p>
+        <p class="feedback-praise">「${msg}」</p>
+        <p class="feedback-answer">正解：${answerText}</p>
+        <p class="feedback-exp">${expText}</p>
+        ${triviaBlock}
+        ${nextBtnHtml}
+      </div>
+    </div>
+  `;
+  fb.classList.remove(`view-hidden`);
+  if (window.lucide) window.lucide.createIcons();
+}
+
+function nextQuestion() {
+  if (session.mode === `hp` || !session.currentIsHp) {
+    session.cursor += 1;
+  }
+  if (session.mode === `wrong`) {
+    if (appState.wrongIds.length === 0) {
+      goHome();
+      return;
+    }
+    if (session.cursor >= session.queue.length) {
+      session.queue = shuffleArr(appState.wrongIds);
+      session.cursor = 0;
+    }
+  }
+  renderCurrentQuestion();
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>
