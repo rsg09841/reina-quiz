@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>玲奈のクイズ冒険</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1230;--panel:#1d2150;--line:#8a6d3b;--text:#fbf3df;--sub:#c9bfa0;--gold:#f2c75c;--hp:#ef5a60;--mp:#4aa3ff;--ok:#5fd68a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif;font-weight:500;font-size:16px;line-height:1.5;background:radial-gradient(1px 1px at 20% 30%,#fff9,transparent),radial-gradient(1.5px 1.5px at 70% 20%,#fffc,transparent),radial-gradient(1px 1px at 40% 70%,#fff8,transparent),radial-gradient(1.5px 1.5px at 85% 60%,#fff9,transparent),linear-gradient(#0b0d2b,#1a1650);background-attachment:fixed}
+#app{max-width:480px;margin:0 auto;padding:12px;position:relative}body::before{content:'🕯️ 🕯️ 🕯️ 🕯️ 🕯️';position:fixed;top:4px;left:0;right:0;text-align:center;font-size:22px;letter-spacing:1.6rem;opacity:.7;pointer-events:none;animation:fl 5s ease-in-out infinite}body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:90px;z-index:-1;opacity:.6;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90'%3E%3Cpath fill='%2308091f' d='M0 90V60h20V40l10-14 10 14v20h20V50h14V30l10-18 10 18v20h16V64h30V36l8-12 8 12v28h24V54h20V20l12-18 12 18v34h20V66h30V44l8-10 8 10v22h22V58h30V38l10-16 10 16v20h20v32z'/%3E%3C/svg%3E") repeat-x bottom/400px 90px}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:6px;padding:10px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lv{color:var(--gold);font-size:22px;font-weight:700}.g{animation:fl 3.2s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-5px)}}.hr{transform-box:fill-box;transform-origin:50% 0;animation:sw 4s ease-in-out infinite}@keyframes sw{50%{transform:rotate(2deg)}}.bl{transform-box:fill-box;transform-origin:center;animation:bk 4.5s infinite}@keyframes bk{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}.wd{transform-box:fill-box;transform-origin:10% 90%;animation:wv 2.4s ease-in-out infinite}@keyframes wv{50%{transform:rotate(-12deg)}}.cast .wd{animation:cs .5s 2}@keyframes cs{50%{transform:rotate(-40deg)}}.sp{transform-box:fill-box;transform-origin:center;animation:tw 1.2s ease-in-out infinite}@keyframes tw{50%{transform:scale(1.6);opacity:.4}}.happy .g{animation:jp .6s ease-out 2}@keyframes jp{40%{transform:translateY(-18px)}}@media (prefers-reduced-motion:reduce){.g,.hr,.bl,.wd,.sp,body::before{animation:none!important}}.title{text-align:center;color:var(--gold);font-size:18px;font-weight:700;margin:2px 0 10px}.say{position:relative;background:#fff8e6;color:#3b2a14;border-radius:14px;padding:8px 12px;font-size:15px;margin:2px 0 10px}.say::before{content:'';position:absolute;top:-8px;left:50%;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom-color:#fff8e6}
+.bar{height:12px;background:#0d0b20;border:1px solid var(--line);margin-top:3px}
+.bar i{display:block;height:100%;transition:width .3s}
+.hp i{background:var(--hp)}.mp i{background:var(--mp)}
+.stat{font-size:13px;color:var(--sub)}
+.eq{font-size:13px;color:var(--sub);margin-top:6px}
+#mon{text-align:center;padding:4px 0}#mon svg{width:160px;height:190px;overflow:visible}
+#mon.hit{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.subj{display:inline-block;background:var(--line);border-radius:3px;padding:0 8px;font-size:13px;margin-bottom:6px}
+#q{font-size:19px;margin:4px 0 0}
+#hint{color:var(--gold);font-size:14px;margin-top:8px;min-height:1px}
+.ch{display:block;width:100%;text-align:left;font:inherit;font-size:17px;color:var(--text);background:#2f2a63;border:2px solid var(--line);border-radius:6px;padding:12px;margin-bottom:8px;min-height:48px}
+.ch:active{background:#3e3880}
+.ch[disabled]{opacity:.35}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.act{font:inherit;font-size:14px;color:var(--text);background:#1b1840;border:2px solid var(--mp);border-radius:6px;padding:10px 6px;min-height:46px}
+.act.it{border-color:var(--ok)}
+.act[disabled]{opacity:.35}
+#msg{min-height:48px;font-size:15px}
+.big{width:100%;font:inherit;font-size:18px;color:#1a1530;background:var(--gold);border:0;border-radius:6px;padding:14px;margin-top:8px}
+.ok{color:var(--ok)}.bad{color:var(--hp)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// [科目, 問題, [正解, 誤1, 誤2, 誤3], ヒント]
+const Q=[
+['数学','(−3)＋(−5) ＝ ？',['−8','−2','8','2'],'同じ符号どうしの足し算は、数を足して符号はそのまま'],
+['数学','(−4)×(−6) ＝ ？',['24','−24','−10','10'],'マイナス×マイナスは、プラスになる'],
+['数学','7−(−3) ＝ ？',['10','4','−10','−4'],'マイナスをひくことは、プラスを足すこと'],
+['数学','方程式 x＋5＝12 の解は？',['x＝7','x＝17','x＝−7','x＝5'],'5を右辺に移項すると 12−5'],
+['数学','方程式 2x−3＝9 の解は？',['x＝6','x＝3','x＝12','x＝15'],'−3を移項して 2x＝12、あとは2でわる'],
+['数学','a×3×b を文字式のきまりで書くと？',['3ab','ab3','a＋3＋b','3＋ab'],'数字を先に、文字はアルファベット順'],
+['数学','−7 の絶対値は？',['7','−7','0','14'],'絶対値は原点からの距離'],
+['数学','12 を素因数分解すると？',['2²×3','2×6','3×4','2³×3'],'12＝2×2×3'],
+['数学','y＝2x で x＝4 のとき y は？',['8','6','2','16'],'x に 4 を代入して 2×4'],
+['数学','5x−2x ＝ ？',['3x','7x','3','10x²'],'文字の部分は同じ。係数だけ計算する'],
+['数学','4と6の最小公倍数は？',['12','24','2','10'],'4の倍数：4,8,12… 6の倍数：6,12…'],
+['英語','I (　) a student.',['am','is','are','be'],'主語が I のときの be動詞'],
+['英語','She (　) tennis every day.',['plays','play','playing','is play'],'主語が3人称単数の一般動詞には s がつく'],
+['英語','They (　) not my friends.',['are','is','am','do'],'They のときの be動詞'],
+['英語','You play soccer. を疑問文にすると？',['Do you play soccer?','Are you play soccer?','Does you play soccer?','You do play soccer?'],'一般動詞の疑問文は文の頭に Do'],
+['英語','child の複数形は？',['children','childs','childes','childrens'],'不規則に変化する複数形'],
+['英語','library の意味は？',['図書館','体育館','食堂','図工室'],'本をかりる場所'],
+['英語','He (　) a car.（持っている）',['has','have','haves','having'],'have の3人称単数形'],
+['国語','「晴天」の読みは？',['せいてん','はれてん','せいてい','ばれてん'],'「晴」は音読みで「せい」'],
+['国語','「ていねい」を漢字で書くと？',['丁寧','定寧','丁念','停寧'],'「丁」と「寧」'],
+['国語','「推敲」の意味は？',['文章を何度も練り直す','人を推薦する','敵を打ち負かす','高い所にのぼる'],'詩の言葉を考え直した故事から'],
+['国語','「増加」の対義語は？',['減少','増大','追加','加速'],'増えるの反対は？'],
+['国語','「猫の手も借りたい」の意味は？',['とても忙しい','のんびりしている','猫を飼いたい','手先が器用'],'人手が足りないようす'],
+['理科','光合成でつくられ、出される気体は？',['酸素','二酸化炭素','窒素','水素'],'植物は二酸化炭素を吸って、でんぷんと「何」をつくる？'],
+['理科','虫眼鏡で太陽の光を一点に集めたとき、その点を何という？',['焦点','光軸','中心','屈折'],'レンズで光が集まる点'],
+['理科','花こう岩は何岩の仲間？',['深成岩','火山岩','堆積岩','変成岩'],'マグマが地下深くでゆっくり冷えた岩石'],
+['理科','質量20g、体積5cm³の物質の密度は？',['4 g/cm³','0.25 g/cm³','100 g/cm³','25 g/cm³'],'密度＝質量÷体積'],
+['社会','世界で最も面積が大きい大陸は？',['ユーラシア大陸','北アメリカ大陸','アフリカ大陸','南極大陸'],'ヨーロッパとアジアがつながっている'],
+['社会','経度0度の経線を何という？',['本初子午線','日付変更線','北回帰線','赤道'],'イギリスの旧グリニッジ天文台を通る'],
+['社会','645年、中大兄皇子と中臣鎌足が蘇我氏を倒して始めた改革は？',['大化の改新','壬申の乱','建武の新政','承久の乱'],'「大化」という元号が使われた'],
+['社会','面積が日本で最も大きい都道府県は？',['北海道','岩手県','長野県','新潟県'],'北の大地']
+];
+const CH={
+数学:{n:'ミルフィ',t:'数式まほう好きの問題児ミルフィ',h:'#ff8fb8',e:'#c2338a',r:'#6b2a6b',hat:'#8a3a8a'},
+英語:{n:'ルナ',t:'ふくろう使いのルナ',h:'#9fc4ff',e:'#2a62d6',r:'#24407a',hat:'#2f55a0'},
+国語:{n:'ことは',t:'本の魔女ことは',h:'#b79bff',e:'#6a3fc9',r:'#40306e',hat:'#5a42a0'},
+理科:{n:'ノア',t:'魔法薬づくりのノア',h:'#8fe0a8',e:'#1f9a5a',r:'#1f5a48',hat:'#2c7a5e'},
+社会:{n:'セレナ',t:'星読みのセレナ',h:'#ffd980',e:'#d98a14',r:'#7a4a1c',hat:'#a8641f'}};
+function girl(c,hp){
+const eye=x=>hp?'<path d="M'+(x-6)+' 66 Q'+x+' 58 '+(x+6)+' 66" stroke="#4a2a2a" stroke-width="2.5" fill="none" stroke-linecap="round"/>':'<ellipse cx="'+x+'" cy="65" rx="5.5" ry="7.5" fill="'+c.e+'" stroke="#4a2a2a" stroke-width="1.5"/><circle cx="'+(x+2)+'" cy="62" r="2.3" fill="#fff"/><circle cx="'+(x-2)+'" cy="68" r="1.2" fill="#fff"/>';
+return '<svg viewBox="0 0 120 120" role="img" aria-label="'+c.n+'">'
++'<ellipse cx="60" cy="114" rx="30" ry="4" fill="#0007"/>'
++'<path d="M28 114 Q30 84 60 82 Q90 84 92 114Z" fill="'+c.r+'"/><path d="M52 84 L60 96 L68 84Z" fill="#fff8e6"/>'
++'<path d="M22 74 Q16 28 60 24 Q104 28 98 74 L96 102 Q88 90 86 80 L34 80 Q32 90 24 102Z" fill="'+c.h+'"/>'
++'<circle cx="60" cy="62" r="27" fill="#ffe8d8"/>'+eye(49)+eye(71)
++'<ellipse cx="40" cy="74" rx="5" ry="3" fill="#ff9aa8" opacity=".6"/><ellipse cx="80" cy="74" rx="5" ry="3" fill="#ff9aa8" opacity=".6"/>'
++'<path d="M54 76 Q60 82 66 76" stroke="#c0505a" stroke-width="2" fill="'+(hp?'#ff8a8a':'none')+'" stroke-linecap="round"/>'
++'<path d="M33 60 Q34 32 60 32 Q86 32 87 60 Q78 46 68 48 Q60 40 52 48 Q42 46 33 60Z" fill="'+c.h+'"/>'
++'<ellipse cx="60" cy="34" rx="40" ry="9" fill="'+c.hat+'"/><path d="M38 33 Q50 6 84 8 Q68 16 82 33Z" fill="'+c.hat+'"/>'
++'<path d="M40 31 Q60 37 80 31" stroke="#f2c75c" stroke-width="3" fill="none"/><text x="60" y="38" font-size="11" text-anchor="middle" fill="#f2c75c">✦</text></svg>';}
+const WEAPON=['木の枝','柊の杖','樫の杖','銀の杖','賢者の杖'];
+const ARMOR=['見習いローブ','青のローブ','星のローブ','月のローブ','賢者のローブ'];
+const GOAL=10;
+function girl2(c,hp,cast){
+const E=x=>hp?`<path d='M${x-9} 82 Q${x} 70 ${x+9} 82' stroke='#3a2222' stroke-width='3.5' fill='none' stroke-linecap='round'/>`:`<g class='bl'><ellipse cx='${x}' cy='82' rx='9' ry='11' fill='#fff'/><ellipse cx='${x}' cy='84' rx='7.5' ry='9.5' fill='url(#ir)'/><ellipse cx='${x}' cy='85' rx='3.5' ry='5' fill='#1a1020'/><circle cx='${x+3}' cy='79' r='3' fill='#fff'/><circle cx='${x-3}' cy='89' r='1.6' fill='#fff'/><path d='M${x-10} 78 Q${x} 68 ${x+10} 78' stroke='#2a1a1a' stroke-width='3' fill='none' stroke-linecap='round'/></g>`;
+return `<svg class='${hp?'happy':cast?'cast':''}' viewBox='0 0 160 190' role='img' aria-label='${c.n}'><defs><linearGradient id='hg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${c.h}'/><stop offset='.6' stop-color='${c.h}'/><stop offset='1' stop-color='${c.e}'/></linearGradient><linearGradient id='sk' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#fff3ea'/><stop offset='1' stop-color='#ffd6c0'/></linearGradient><linearGradient id='rb' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${c.hat}'/><stop offset='1' stop-color='${c.r}'/></linearGradient><linearGradient id='ir' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${c.e}'/><stop offset='1' stop-color='${c.h}'/></linearGradient></defs><ellipse cx='80' cy='186' rx='46' ry='5' fill='#0008'/><g class='g'><g class='hr'><path d='M36 90 Q28 30 80 24 Q132 30 124 90 L130 150 Q116 138 112 122 L48 122 Q44 138 30 150Z' fill='url(#hg)'/></g><path d='M30 190 Q32 128 80 120 Q128 128 130 190Z' fill='url(#rb)'/><path d='M62 124 L80 146 L98 124 Q80 118 62 124Z' fill='#fdf6e3'/><path d='M76 140 L84 140 L87 172 L80 178 L73 172Z' fill='${c.hat}'/><path d='M74 156 L86 156 L86.5 161 L73.5 161Z' fill='#f2c75c'/><path d='M70 104 L70 124 Q80 132 90 124 L90 104Z' fill='url(#sk)'/><ellipse cx='80' cy='82' rx='34' ry='36' fill='url(#sk)'/>${E(65)}${E(95)}<path d='M56 66 Q65 61 73 65 M87 65 Q95 61 104 66' stroke='#5a3a3a' stroke-width='2' fill='none' stroke-linecap='round'/><path d='M80 94 L78 98' stroke='#e0a090' stroke-width='2' stroke-linecap='round'/>${hp?"<path d='M72 104 Q80 117 88 104Z' fill='#d8505a'/>":"<path d='M73 104 Q80 110 87 104' stroke='#c0505a' stroke-width='2.5' fill='none' stroke-linecap='round'/>"}<ellipse cx='56' cy='98' rx='7' ry='4' fill='#ff8fa0' opacity='.5'/><ellipse cx='104' cy='98' rx='7' ry='4' fill='#ff8fa0' opacity='.5'/><path d='M46 84 Q42 110 46 124 Q52 110 52 90Z M114 84 Q118 110 114 124 Q108 110 108 90Z' fill='url(#hg)'/><path d='M46 84 Q44 40 80 38 Q116 40 114 84 Q104 62 92 62 L86 74 L80 60 L74 74 L68 62 Q56 62 46 84Z' fill='url(#hg)'/><path d='M58 50 Q70 42 84 44' stroke='#fff' stroke-opacity='.5' stroke-width='3' fill='none' stroke-linecap='round'/><ellipse cx='80' cy='44' rx='54' ry='12' fill='${c.hat}'/><path d='M48 42 Q64 4 108 6 Q90 18 110 42Z' fill='${c.hat}'/><path d='M50 40 Q80 50 110 40 L110 35 Q80 45 50 35Z' fill='#f2c75c'/><text x='80' y='44' font-size='12' text-anchor='middle' fill='#fff3b0'>✦</text><path d='M118 134 Q140 140 142 122 L132 116 Q130 128 116 124Z' fill='${c.r}'/><circle cx='138' cy='114' r='6' fill='url(#sk)'/><g class='wd'><line x1='138' y1='114' x2='152' y2='82' stroke='#6b4a2b' stroke-width='3.5' stroke-linecap='round'/><path class='sp' d='M152 72 L154 78 L160 80 L154 82 L152 88 L150 82 L144 80 L150 78Z' fill='#fff3b0'/></g></g></svg>`;}
+let p,deck,cur,ch,off,hinted,done,over,say;
+const $=id=>document.getElementById(id);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function maxHp(){return 50+(p.lv-1)*6}
+function maxMp(){return 8+(p.lv-1)*2}
+function dmg(){return Math.max(4,14-p.a*2+Math.floor(p.lv/3))}
+function start(){p={lv:1,hp:50,mp:8,w:0,a:0,herb:1,water:0};deck=[];over=false;next()}
+function next(){
+  if(!deck.length)deck=shuffle(Q);
+  cur=deck.pop();
+  ch=shuffle(cur[2].map((t,i)=>({t,ok:i===0})));
+  off={};hinted=false;done=false;say=CH[cur[0]].n+'「わたしの問題、解けるかな？」';
+  render('<span class="stat">'+CH[cur[0]].t+'があらわれた！</span>');
+}
+function render(m){
+  const mh=maxHp(),mm=maxMp();
+  let h='<div class="title">🏰 玲奈の魔法学院クイズ</div><div class="panel"><div class="row"><span class="lv">Lv '+p.lv+'</span><span class="stat">Lv '+GOAL+' で卒業</span></div>'
+  +'<div class="stat">HP '+p.hp+' / '+mh+'</div><div class="bar hp"><i style="width:'+p.hp/mh*100+'%"></i></div>'
+  +'<div class="stat" style="margin-top:6px">MP '+p.mp+' / '+mm+'</div><div class="bar mp"><i style="width:'+p.mp/mm*100+'%"></i></div>'
+  +'<div class="eq">杖：'+WEAPON[p.w]+'　ローブ：'+ARMOR[p.a]+'</div></div>';
+  h+='<div class="panel"><div id="mon">'+girl2(CH[cur[0]],done,say.indexOf('ふふっ')==0)+'</div><div class="say">'+say+'</div><span class="subj">'+cur[0]+'</span><p id="q">'+cur[1]+'</p><div id="hint">'+(hinted?'💡 '+cur[3]:'')+'</div></div>';
+  if(over){
+    h+='<div class="panel"><div id="msg" class="bad">HPがなくなった…。Lv '+p.lv+' までたどりついた！</div><button class="big" id="retry">もういちど挑戦</button></div>';
+  }else if(p.lv>=GOAL){
+    h+='<div class="panel"><div id="msg" class="ok">🎓 Lv '+GOAL+' に到達！魔法学院を卒業！おめでとう、玲奈！</div><button class="big" id="retry">もういちど遊ぶ</button></div>';
+  }else if(done){
+    h+='<div class="panel"><div id="msg">'+m+'</div><button class="big" id="nx">つぎのバトルへ</button></div>';
+  }else{
+    ch.forEach((c,i)=>{h+='<button class="ch" data-i="'+i+'"'+(off[i]?' disabled':'')+'>'+c.t+'</button>'});
+    h+='<div class="panel" id="msg">'+m+'</div><div class="acts">'
+    +'<button class="act" id="sh"'+(hinted||p.mp<2?' disabled':'')+'>💡ひらめきの呪文 MP2</button>'
+    +'<button class="act" id="se"'+(p.mp<3?' disabled':'')+'>🔮まちがい消しの呪文 MP3</button>'
+    +'<button class="act it" id="hb"'+(p.herb<1?' disabled':'')+'>🧪回復薬 ×'+p.herb+'</button>'
+    +'<button class="act it" id="wt"'+(p.water<1?' disabled':'')+'>🌙月のしずく ×'+p.water+'</button></div>';
+  }
+  $('app').innerHTML=h;
+  document.querySelectorAll('.ch').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+  on('sh',()=>{p.mp-=2;hinted=true;render('<span class="stat">ひらめきの呪文をとなえた！</span>')});
+  on('se',()=>{p.mp-=3;const w=ch.map((c,i)=>i).filter(i=>!ch[i].ok&&!off[i]);shuffle(w).slice(0,2).forEach(i=>off[i]=1);render('<span class="stat">まちがいの選択肢がきえた！</span>')});
+  on('hb',()=>{p.herb--;p.hp=Math.min(maxHp(),p.hp+30);render('<span class="ok">回復薬でHPが30回復した！</span>')});
+  on('wt',()=>{p.water--;p.mp=Math.min(maxMp(),p.mp+6);render('<span class="ok">月のしずくでMPが6回復した！</span>')});
+  on('nx',next);on('retry',start);
+}
+function pick(i){
+  if(ch[i].ok){
+    p.lv++;done=true;say='やられちゃった〜！また遊ぼうね♪';
+    const old=maxMp();
+    p.hp=Math.min(maxHp(),p.hp+10);
+    p.mp=Math.min(maxMp(),p.mp+1+p.w+2);
+    let m='<div class="ok">せいかい！'+CH[cur[0]].n+'となかよくなった！<br>レベルが '+p.lv+' に上がった！</div><div class="stat">正解：'+ch[i].t+'</div>';
+    const r=Math.random();
+    if(r<.35){p.herb++;m+='<div class="gold" style="color:var(--gold)">🧪 回復薬を手に入れた！</div>'}
+    else if(r<.55&&p.w<4){p.w++;m+='<div style="color:var(--gold)">🪄 「'+WEAPON[p.w]+'」を手に入れた！（正解でMPがよく回復する）</div>'}
+    else if(r<.75&&p.a<4){p.a++;m+='<div style="color:var(--gold)">🧥 「'+ARMOR[p.a]+'」を手に入れた！（受けるダメージが減る）</div>'}
+    else if(r<.9){p.water++;m+='<div style="color:var(--gold)">🌙 月のしずくを手に入れた！</div>'}
+    render(m);
+  }else{
+    off[i]=1;say='ふふっ、まだまだだよ〜♪';
+    const d=dmg();p.hp=Math.max(0,p.hp-d);
+    if(p.hp<=0){over=true;render('');}
+    else{render('<span class="bad">まちがい！'+CH[cur[0]].n+'のいたずら魔法で '+d+' ダメージ！</span>')}
+    const mon=$('mon');if(mon){mon.classList.add('hit')}
+  }
+}
+start();
+</script>
+</body>
+</html>
