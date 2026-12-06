@@ -20,7 +20,7 @@ body{margin:0;min-height:100vh;color:var(--text);font-family:'Zen Maru Gothic','
 .hp i{background:var(--hp)}.mp i{background:var(--mp)}
 .stat{font-size:13px;color:var(--sub)}
 .eq{font-size:13px;color:var(--sub);margin-top:6px}
-#mon{text-align:center;padding:4px 0}#mon svg{width:160px;height:190px;overflow:visible}
+#mon{text-align:center;padding:4px 0}#mon svg{width:150px;height:212px;overflow:visible}
 #mon.hit{animation:sh .35s}
 @keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
 .subj{display:inline-block;background:var(--line);border-radius:3px;padding:0 8px;font-size:13px;margin-bottom:6px}
@@ -75,7 +75,7 @@ const Q=[
 ['社会','645年、中大兄皇子と中臣鎌足が蘇我氏を倒して始めた改革は？',['大化の改新','壬申の乱','建武の新政','承久の乱'],'「大化」という元号が使われた'],
 ['社会','面積が日本で最も大きい都道府県は？',['北海道','岩手県','長野県','新潟県'],'北の大地']
 ];
-const CH={
+const CH0={
 数学:{n:'ミルフィ',t:'数式まほう好きの問題児ミルフィ',h:'#ff8fb8',e:'#c2338a',r:'#6b2a6b',hat:'#8a3a8a'},
 英語:{n:'ルナ',t:'ふくろう使いのルナ',h:'#9fc4ff',e:'#2a62d6',r:'#24407a',hat:'#2f55a0'},
 国語:{n:'ことは',t:'本の魔女ことは',h:'#b79bff',e:'#6a3fc9',r:'#40306e',hat:'#5a42a0'},
@@ -95,31 +95,249 @@ return '<svg viewBox="0 0 120 120" role="img" aria-label="'+c.n+'">'
 +'<path d="M40 31 Q60 37 80 31" stroke="#f2c75c" stroke-width="3" fill="none"/><text x="60" y="38" font-size="11" text-anchor="middle" fill="#f2c75c">✦</text></svg>';}
 const WEAPON=['木の枝','柊の杖','樫の杖','銀の杖','賢者の杖'];
 const ARMOR=['見習いローブ','青のローブ','星のローブ','月のローブ','賢者のローブ'];
-const GOAL=10;
+const GOAL=50;
 function girl2(c,hp,cast){
 const E=x=>hp?`<path d='M${x-9} 82 Q${x} 70 ${x+9} 82' stroke='#3a2222' stroke-width='3.5' fill='none' stroke-linecap='round'/>`:`<g class='bl'><ellipse cx='${x}' cy='82' rx='9' ry='11' fill='#fff'/><ellipse cx='${x}' cy='84' rx='7.5' ry='9.5' fill='url(#ir)'/><ellipse cx='${x}' cy='85' rx='3.5' ry='5' fill='#1a1020'/><circle cx='${x+3}' cy='79' r='3' fill='#fff'/><circle cx='${x-3}' cy='89' r='1.6' fill='#fff'/><path d='M${x-10} 78 Q${x} 68 ${x+10} 78' stroke='#2a1a1a' stroke-width='3' fill='none' stroke-linecap='round'/></g>`;
 return `<svg class='${hp?'happy':cast?'cast':''}' viewBox='0 0 160 190' role='img' aria-label='${c.n}'><defs><linearGradient id='hg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${c.h}'/><stop offset='.6' stop-color='${c.h}'/><stop offset='1' stop-color='${c.e}'/></linearGradient><linearGradient id='sk' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#fff3ea'/><stop offset='1' stop-color='#ffd6c0'/></linearGradient><linearGradient id='rb' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${c.hat}'/><stop offset='1' stop-color='${c.r}'/></linearGradient><linearGradient id='ir' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${c.e}'/><stop offset='1' stop-color='${c.h}'/></linearGradient></defs><ellipse cx='80' cy='186' rx='46' ry='5' fill='#0008'/><g class='g'><g class='hr'><path d='M36 90 Q28 30 80 24 Q132 30 124 90 L130 150 Q116 138 112 122 L48 122 Q44 138 30 150Z' fill='url(#hg)'/></g><path d='M30 190 Q32 128 80 120 Q128 128 130 190Z' fill='url(#rb)'/><path d='M62 124 L80 146 L98 124 Q80 118 62 124Z' fill='#fdf6e3'/><path d='M76 140 L84 140 L87 172 L80 178 L73 172Z' fill='${c.hat}'/><path d='M74 156 L86 156 L86.5 161 L73.5 161Z' fill='#f2c75c'/><path d='M70 104 L70 124 Q80 132 90 124 L90 104Z' fill='url(#sk)'/><ellipse cx='80' cy='82' rx='34' ry='36' fill='url(#sk)'/>${E(65)}${E(95)}<path d='M56 66 Q65 61 73 65 M87 65 Q95 61 104 66' stroke='#5a3a3a' stroke-width='2' fill='none' stroke-linecap='round'/><path d='M80 94 L78 98' stroke='#e0a090' stroke-width='2' stroke-linecap='round'/>${hp?"<path d='M72 104 Q80 117 88 104Z' fill='#d8505a'/>":"<path d='M73 104 Q80 110 87 104' stroke='#c0505a' stroke-width='2.5' fill='none' stroke-linecap='round'/>"}<ellipse cx='56' cy='98' rx='7' ry='4' fill='#ff8fa0' opacity='.5'/><ellipse cx='104' cy='98' rx='7' ry='4' fill='#ff8fa0' opacity='.5'/><path d='M46 84 Q42 110 46 124 Q52 110 52 90Z M114 84 Q118 110 114 124 Q108 110 108 90Z' fill='url(#hg)'/><path d='M46 84 Q44 40 80 38 Q116 40 114 84 Q104 62 92 62 L86 74 L80 60 L74 74 L68 62 Q56 62 46 84Z' fill='url(#hg)'/><path d='M58 50 Q70 42 84 44' stroke='#fff' stroke-opacity='.5' stroke-width='3' fill='none' stroke-linecap='round'/><ellipse cx='80' cy='44' rx='54' ry='12' fill='${c.hat}'/><path d='M48 42 Q64 4 108 6 Q90 18 110 42Z' fill='${c.hat}'/><path d='M50 40 Q80 50 110 40 L110 35 Q80 45 50 35Z' fill='#f2c75c'/><text x='80' y='44' font-size='12' text-anchor='middle' fill='#fff3b0'>✦</text><path d='M118 134 Q140 140 142 122 L132 116 Q130 128 116 124Z' fill='${c.r}'/><circle cx='138' cy='114' r='6' fill='url(#sk)'/><g class='wd'><line x1='138' y1='114' x2='152' y2='82' stroke='#6b4a2b' stroke-width='3.5' stroke-linecap='round'/><path class='sp' d='M152 72 L154 78 L160 80 L154 82 L152 88 L150 82 L144 80 L150 78Z' fill='#fff3b0'/></g></g></svg>`;}
+// ===== 期末〜特訓レベルの問題（5番目の数字＝難しさ 2〜4） =====
+const Q2=[
+['英語','My brother (　) like natto.（否定文に）',['doesn’t','don’t','isn’t','aren’t'],'主語が3人称単数の一般動詞の否定は doesn’t',2],
+['英語','I am (　) a book now.',['reading','read','reads','to read'],'現在進行形は be動詞＋動詞のing形',2],
+['英語','(　) is your birthday? — It’s May 5th.',['When','What','Who','Where'],'日付をたずねる疑問詞',2],
+['英語','She (　) up at six every morning.',['gets','get','getting','is get'],'主語が3人称単数の現在形',2],
+['英語','Look! The children (　) in the park.',['are playing','play','plays','is playing'],'Look! は「今」の合図。主語が複数なので are',3],
+['英語','Who is that girl? — (　) is my sister.',['She','He','Her','They'],'girl を受ける代名詞',3],
+['英語','I have two (　).（knife）',['knives','knifes','knifs','knifees'],'f / fe で終わる語は v に変えて es をつける',3],
+['英語','How (　) apples do you have?',['many','much','long','old'],'数をたずねる言い方',3],
+['英語','Mike has a dog. を否定文にすると？',['Mike doesn’t have a dog.','Mike doesn’t has a dog.','Mike don’t have a dog.','Mike hasn’t a dog.'],'doesn’t のあとの動詞は原形（s がつかない）',4],
+['国語','「美しい」の品詞は？',['形容詞','形容動詞','名詞','副詞'],'言い切りの形が「〜い」で終わる',2],
+['国語','「かんじょう」（うれしい・悲しいなどの気持ち）の漢字は？',['感情','勘定','感傷','観賞'],'気持ちを表す「感」＋「情」',2],
+['国語','「急がば回れ」の意味は？',['急ぐときこそ、安全で確実な方法をとるほうがよい','急ぐときは、近道をするのがよい','回り道をすれば必ず早く着く','急いで走ると転びやすい'],'あせると失敗しやすい',2],
+['国語','「静かだ」の品詞は？',['形容動詞','形容詞','動詞','名詞'],'言い切りの形が「〜だ」で終わる',3],
+['国語','「いとをかし」の「いと」の意味は？',['とても','すこし','ぜんぜん','すぐに'],'古文の「いと」は程度が大きいことを表す',3],
+['国語','『竹取物語』で、かぐや姫を竹の中から見つけた人物は？',['竹取の翁','帝','石作皇子','月の使者'],'竹を取って暮らしていた人',3],
+['国語','熟語「高低」の構成は？',['反対の意味の字を重ねたもの','似た意味の字を重ねたもの','上の字が下の字を修飾するもの','下の字が上の字の目的語になるもの'],'「高い」と「低い」は反対の意味',3],
+['国語','熟語「登山」の構成は？',['下の字が上の字の目的・対象になるもの','反対の意味の字を重ねたもの','上の字が下の字を修飾するもの','似た意味の字を重ねたもの'],'「山に登る」と読める',4],
+['理科','ばねに2Nの力を加えると3cm伸びた。6Nの力を加えると何cm伸びる？',['9cm','6cm','12cm','18cm'],'ばねの伸びは加えた力に比例する（フックの法則）',2],
+['理科','光が鏡で反射するとき、入射角が40°なら反射角は？',['40°','50°','80°','20°'],'反射の法則：入射角＝反射角',2],
+['理科','音の高さを決めるものは？',['振動数','振幅','音の速さ','音源の大きさ'],'1秒間に振動する回数',3],
+['理科','地震で、初めに小さくゆれる初期微動を起こす波は？',['P波','S波','表面波','津波'],'Primary（最初）の波',3],
+['理科','凸レンズの焦点距離の2倍の位置に物体を置いたとき、スクリーンにできる像の大きさは？',['物体と同じ大きさ','物体より大きい','物体より小さい','像はできない'],'このとき像も焦点距離の2倍の位置にできる',3],
+['理科','地球上で600gの物体にはたらく重力は6N。月面上でこの物体にはたらく重力は？（月の重力は地球の1/6）',['1N','6N','0.1N','36N'],'月の重力は地球の1/6。質量は変わらない',4],
+['理科','ねばりけが強いマグマの火山の形は？',['盛り上がったドーム状','傾斜がゆるやかな形','平らな台地状','細長い谷状'],'ねばりけが強いと、流れ広がらずに盛り上がる',4],
+['社会','日本の標準時子午線（東経135度）が通る兵庫県の都市は？',['明石市','神戸市','姫路市','西宮市'],'天文科学館がある市',2],
+['社会','聖武天皇が仏教の力で国を治めようとして、奈良の都に建てさせたものは？',['東大寺の大仏','法隆寺','平等院鳳凰堂','金閣'],'国分寺とあわせて建てさせた',2],
+['社会','世界の三大洋のうち、最も面積が大きいのは？',['太平洋','大西洋','インド洋','北極海'],'日本が面している大洋',2],
+['社会','日本が東経135度の標準時を使うとき、イギリス（経度0度）が正午の日本の時刻は？',['午後9時','午前9時','午後3時','午前3時'],'経度15度で1時間の時差。日本のほうが東にある',3],
+['社会','710年に都が置かれた場所は？',['平城京','平安京','藤原京','長岡京'],'奈良時代の都',3],
+['社会','ナイル川流域で発達した古代文明は？',['エジプト文明','メソポタミア文明','インダス文明','中国文明'],'ピラミッド・象形文字',3],
+['社会','743年の墾田永年私財法のあとに増えたものは？',['貴族や寺社の私有地（荘園）','公地','租の免除','口分田'],'土地の私有が認められた',4],
+['社会','ヨーロッパ西部が高緯度のわりに温暖な理由に関係する風は？',['偏西風','季節風','貿易風','極東風'],'北大西洋海流の上を西から東に吹く',4]
+];
+// ===== 数学の自動生成（毎回ちがう数字の問題） =====
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const f=n=>n<0?'−'+(-n):''+n,pr=n=>n<0?'('+f(n)+')':f(n),sg=n=>n<0?'−'+(-n):'＋'+n,rs=n=>n?sg(n):'';
+const cx=c=>c===0?'0':c===1?'x':c===-1?'−x':f(c)+'x';
+const ex=(C,D)=>cx(C)+rs(D);
+function N(a,fm,pos){fm=fm||f;const s=shuffle([a+1,a-1,-a,a+2,a-2,a*2,a+10,a-10,a+3]).filter((v,i,A)=>v!==a&&A.indexOf(v)===i&&(!pos||v>0));return [fm(a)].concat(s.slice(0,3).map(fm))}
+function gSign(s){const a=R(2,9)*(R(0,1)?1:-1),b=R(2,9)*(R(0,1)?1:-1),c=R(2,9),d=R(2,6),e=-R(2,6);let q,v;
+if(s<2){q=pr(a)+'＋'+pr(b);v=a+b}
+else if(s<3){q=pr(a)+'×'+pr(b)+'−'+c;v=a*b-c}
+else if(s<4){q=pr(a)+'×('+f(b)+'＋'+c+')−'+d+'²';v=a*(b+c)-d*d}
+else{q=pr(a)+'²−('+f(b)+'−'+c+')×'+pr(e);v=a*a-(b-c)*e}
+return['数学',q+' ＝ ？',N(v),'累乗→かっこ→かけ算・わり算→たし算・ひき算の順に計算する']}
+function gEq(s){let x=R(-9,9)||4,q,a,b,c,d;
+if(s<2){b=R(1,9);q='x＋'+b+'＝'+f(x+b)}
+else if(s<3){a=R(2,6);b=R(-9,9)||1;q=a+'x'+sg(b)+'＝'+f(a*x+b)}
+else if(s<4){a=R(3,7);c=R(1,a-1);b=R(1,9);d=(a-c)*x+b;q=a+'x'+sg(b)+'＝'+cx(c)+rs(d)}
+else{a=R(2,4);b=R(1,5);c=R(1,a-1);d=(a-c)*x-a*b;q=a+'(x−'+b+')＝'+cx(c)+rs(d)}
+return['数学','方程式 '+q+' の解は？',N(x,v=>'x＝'+f(v)),'xの項を左辺、数の項を右辺に移項して整理する']}
+function gProp(s){
+if(s<2||R(0,1)){const a=R(2,9)*(R(0,1)?1:-1),x=R(2,7),z=R(-6,6)||5;return['数学','y は x に比例し、x＝'+x+' のとき y＝'+f(a*x)+'。x＝'+f(z)+' のとき y は？',N(a*z),'y＝ax の a（比例定数）を先に求める']}
+const k=12*R(1,5),x1=[2,3,4,6][R(0,3)],x2=[1,2,3,4,6,12].filter(z=>z!==x1)[R(0,4)];
+return['数学','y は x に反比例し、x＝'+x1+' のとき y＝'+k/x1+'。x＝'+x2+' のとき y は？',N(k/x2,null,1),'xy＝一定（比例定数）を先に求める']}
+function gArea(){const t=R(0,1);let q,v,u,h;
+if(t===0){const P=[[180,1],[90,2],[60,3],[120,3],[45,4],[30,6]][R(0,5)],r=P[1]*R(1,3);v=r*P[0]/180;q='半径'+r+'cm、中心角'+P[0]+'°のおうぎ形の弧の長さは？';h='弧の長さ＝2πr×(中心角/360)';u='π cm'}
+else if(t===1){const P=[[180,2],[90,2],[120,3],[60,6],[45,4]][R(0,4)],r=P[1]*R(1,3);v=r*r*P[0]/360;q='半径'+r+'cm、中心角'+P[0]+'°のおうぎ形の面積は？';h='面積＝πr²×(中心角/360)';u='π cm²'}
+else if(t===2){const r=R(2,6),z=3*R(1,4);v=r*r*z/3;q='底面の半径'+r+'cm、高さ'+z+'cmの円すいの体積は？';h='体積＝(1/3)×底面積×高さ';u='π cm³'}
+else{const r=R(2,5),z=R(2,8);v=2*r*r+2*r*z;q='底面の半径'+r+'cm、高さ'+z+'cmの円柱の表面積は？';h='表面積＝底面2つ＋側面（側面の横の長さは円周）';u='π cm²'}
+return['数学',q,N(v,n=>n+u,1),h]}
+function gLin(){const B=R(2,3),r=R(1,3);let p;do{p=R(1,9)}while(p===B*r);const q=R(-6,6)||3,s=R(-5,5)||2,C=p-B*r,D=q-B*s;
+const o=[ex(C,D),ex(C,q-s),ex(p-r,D),ex(C,-D),ex(C+1,D),ex(C,D+1)].filter((v,i,A)=>A.indexOf(v)===i);
+return['数学','('+cx(p)+rs(q)+')−'+B+'('+cx(r)+rs(s)+') を計算すると？',o.slice(0,4),'−'+B+'はかっこの中の全部にかける（符号に注意）']}
+function gWord(){const n=R(8,20),c=R(2,5),d=R(1,5),e=n-d;
+return['数学','鉛筆を何人かの子どもに'+c+'本ずつ配ると'+d+'本あまり、'+(c+1)+'本ずつ配ると'+e+'本たりません。子どもの人数は？',N(n,v=>v+'人',1),'人数をx人として、鉛筆の本数を2通りの式で表す']}
+function gNum(s){if(s<3){const g=R(2,6),P=[[2,3],[3,4],[2,5],[3,5],[4,5],[5,6],[3,7]][R(0,6)],a=g*P[0],b=g*P[1],L=R(0,1);
+return['数学',a+' と '+b+' の'+(L?'最小公倍数':'最大公約数')+'は？',N(L?g*P[0]*P[1]:g,null,1),L?'共通な素因数を取り出して、残りもかける':'共通する素因数をすべてかける']}
+const m=[2,3,5,6,7][R(0,4)],k=R(2,6),n=m*k*k,L=R(0,1);
+return['数学',n+' に、できるだけ小さい自然数'+(L?'をかけて':'でわって')+'、ある自然数の2乗にしたい。その数は？',N(m,null,1),n+'を素因数分解して、指数が奇数の素数に注目する']}
+function gen(s){const L=[[1,gEq],[1,gProp],[1,gFig],[2,gArea],[2,gDraw],[2,gEq],[2,gProp],[3,gWord],[3,gFig],[3,gWord]].filter(x=>x[0]<=s);return L[R(0,L.length-1)][1](s)}
+// ===== レベルに合わせて出題 =====
+function gFig(s){const T=s<3?[0,1,5]:[0,1,4,5],t=T[R(0,T.length-1)];
+if(t===0){const r=R(2,12),L=R(0,1);return['数学','半径'+r+'cmの円の'+(L?'周の長さ':'面積')+'は？',N(L?2*r:r*r,n=>n+'π cm'+(L?'':'²'),1),L?'円周＝2πr':'面積＝πr²']}
+if(t===1){const P=[[180,1],[90,2],[60,3],[120,3],[45,4],[30,6]][R(0,5)],r=P[1]*R(1,3),a=r*P[0]/180,th=P[0];const o=[th,th*2,th/2,360-th,th+30,th+60].filter((v,i,A)=>A.indexOf(v)===i&&v<=360&&v===Math.floor(v));return['数学','半径'+r+'cm、弧の長さ'+a+'π cmのおうぎ形の中心角は？',o.slice(0,4).map(n=>n+'°'),'弧の長さ＝2πr×(中心角/360) を中心角について解く']}
+if(t===4){const r=2*R(2,6),a=R(1,5);return['数学','半径'+r+'cm、弧の長さ'+a+'π cmのおうぎ形の面積は？',N(a*r/2,n=>n+'π cm²',1),'面積＝(1/2)×弧の長さ×半径']}
+const k=R(2,3);return['数学','円の半径を'+k+'倍にすると、面積は何倍になる？',[k*k,k,k*k*k,k+k*k].map(n=>n+'倍'),'面積はπr²なので、半径の2乗に比例する']}
+const DR=[
+['数学','線分ABの垂直二等分線を作図するとき、コンパスでかく円の半径は？',['ABの半分より大きければよい','ちょうどABの半分','ABと同じ長さでなければならない','どんな長さでもよい'],'2つの円が交わらないと交点ができない',2],
+['数学','線分の垂直二等分線上の点は、どんな点？',['線分の両端から等しい距離にある点','線分の中点だけ','線分に平行な点','線分の一方の端に近い点'],'垂直二等分線の性質',2],
+['数学','図形を、ある直線を折り目として折り返す移動は？',['対称移動','平行移動','回転移動','拡大'],'鏡にうつしたような移動',2],
+['数学','図形を、ある点を中心に一定の角度だけ回す移動は？',['回転移動','対称移動','平行移動','縮小'],'中心の点のまわりを回す',2],
+['数学','点対称移動は、回転移動で何度回したものと同じ？',['180°','90°','360°','45°'],'点を中心に半回転',3],
+['数学','円の接線は、接点を通る半径に対してどうなっている？',['垂直','平行','45°で交わる','一致する'],'接線と半径は直角に交わる',3],
+['数学','角の二等分線上の点について正しいのは？',['角の2辺までの距離が等しい','2つの端点からの距離が等しい','頂点からの距離が等しい','2辺と平行になる'],'角をちょうど半分に分ける線',3]
+];
+function gDraw(s){const L=DR.filter(x=>x[4]<=s);return L[R(0,L.length-1)]}
+function gSci(s){const t=R(0,5);
+if(t===0){const d=R(2,9),V=R(2,9)*5,m=d*V,k=R(0,2);
+if(k===0)return['理科','質量'+m+'g、体積'+V+'cm³の金属の密度は？',N(d,n=>n+' g/cm³',1),'密度＝質量÷体積'];
+if(k===1)return['理科','密度'+d+' g/cm³の金属'+V+'cm³の質量は？',N(m,n=>n+'g',1),'質量＝密度×体積'];
+return['理科','密度'+d+' g/cm³の金属'+m+'gの体積は？',N(V,n=>n+'cm³',1),'体積＝質量÷密度']}
+if(t===1){const c=[4,5,8,10,12,15,20,25][R(0,7)],T=[100,200,400,500][R(0,3)],S=c*T/100;
+if(R(0,1)){const o=[c,Math.round(S/(T-S)*100),c*2,c+5,c+10].filter((v,i,A)=>A.indexOf(v)===i);return['理科','食塩'+S+'gを水'+(T-S)+'gにとかした水溶液の質量パーセント濃度は？',o.slice(0,4).map(n=>n+'％'),'濃度＝溶質÷(溶質＋溶媒)×100（水溶液全体の質量で考える）']}
+return['理科',c+'％の食塩水'+T+'gにとけている食塩は何g？',N(S,n=>n+'g',1),'溶質の質量＝水溶液の質量×濃度']}
+if(t===2){const x=R(2,9);if(R(0,1))return['理科','雷が光ってから'+x+'秒後に音が聞こえた。音の速さを340m/sとすると、雷までの距離は？（光は一瞬で届くとする）',[340*x,340*(x+1),340*(x+2),340*(x-1)].map(n=>n+'m'),'距離＝速さ×時間'];
+return['理科','花火が'+340*x+'m先で開いた。音が聞こえるのは光が見えてから何秒後？（音の速さ340m/s・光は一瞬）',N(x,n=>n+'秒',1),'時間＝距離÷速さ']}
+if(t===3){const i=R(0,2),K=[2,5,10][i],F=R(1,8)*5,P=F*K,o=[P,F/K,P*10,P/10].filter((v,j,B)=>B.indexOf(v)===j);return['理科','重さ'+F+'Nの物体を面積'+[0.5,0.2,0.1][i]+'m²の面にのせたとき、面にかかる圧力は？',o.map(n=>n+'Pa'),'圧力(Pa)＝力(N)÷面積(m²)']}
+if(t===4){const k=R(1,4),F=R(1,4),G=F*R(2,4);return['理科','ばねに'+F+'Nの力を加えると'+k*F+'cm伸びた。'+G+'Nの力を加えると何cm伸びる？',N(k*G,n=>n+'cm',1),'ばねの伸びは力に比例する']}
+const m=600*R(1,3);return['理科','地球上で質量'+m+'gの物体にはたらく重力は'+m/100+'N。月面上ではたらく重力は？（月の重力は地球の1/6）',[m/600,m/100,m*36/600,m/600+2].map(n=>n+'N'),'月面の重力は地球の1/6']}
+const QN=[
+['理科','金属に共通する性質として正しいのは？',['電気をよく通す','磁石に必ずつく','水にとけやすい','燃えると二酸化炭素ができる'],'銅・鉄・アルミニウムなどの共通点',1],
+['理科','二酸化炭素を石灰水に通すと、石灰水はどうなる？',['白くにごる','青くなる','赤くなる','変化しない'],'二酸化炭素の確認方法',1],
+['理科','光が空気中から水中に進むとき、境界面で曲がる現象は？',['光の屈折','光の反射','光の直進','光の散乱'],'ストローが曲がって見える',1],
+['理科','酸素の性質として正しいのは？',['ものを燃やすはたらきがある','火を近づけると燃える','石灰水を白くにごらせる','刺激臭がある'],'線香を入れると激しく燃える',1],
+['理科','光が鏡で反射するとき、入射角が40°なら反射角は？',['40°','50°','80°','20°'],'反射の法則：入射角＝反射角',1],
+['理科','うすい塩酸に亜鉛を入れると発生する気体は？',['水素','酸素','二酸化炭素','アンモニア'],'火を近づけるとポンと音がする',2],
+['理科','アンモニアの性質として正しいのは？',['水に非常によくとけ、水溶液はアルカリ性','においがなく水にとけない','火を近づけると爆発して燃える','石灰水を白くにごらせる'],'刺激臭がある気体',2],
+['理科','1種類の物質だけでできている純物質はどれ？',['水','食塩水','空気','砂糖水'],'ほかの物質がまざっていない',2],
+['理科','音の大きさを決めるものは？',['振幅','振動数','音の速さ','音源の色'],'振動の幅',2],
+['理科','固体が液体に変わる温度を何という？',['融点','凝固点','沸点','蒸発点'],'氷がとけはじめる0℃',2],
+['理科','力の三要素に入らないものは？',['力の重さ','力の大きさ','力の向き','力の作用点'],'大きさ・向き・作用点',2],
+['理科','水溶液から、とけている物質を再び固体として取り出す操作は？',['再結晶','蒸留','ろ過','中和'],'温度による溶解度の差を利用',3],
+['理科','混合物を、沸点のちがいを利用して分ける方法は？',['蒸留','ろ過','再結晶','抽出'],'エタノールと水の混合物を分ける',3],
+['理科','加熱すると黒くこげて二酸化炭素を出す物質のなかまは？',['有機物','金属','無機物','単体'],'砂糖やデンプンなど炭素をふくむ物質',3],
+['理科','凸レンズの焦点の内側に物体を置いたときに見える像は？',['拡大された虚像','縮小された実像','同じ大きさの実像','像はできない'],'虫眼鏡で見ると大きく見える',3],
+['理科','質量について正しいのは？',['場所が変わっても変わらない','月へ行くと6分の1になる','単位はNである','上皿てんびんでははかれない'],'重さ（力）は場所で変わるが質量は変わらない',3],
+['理科','1つの物体にはたらく2力がつり合う条件は？',['同一直線上で、向きが反対で、大きさが等しい','向きが同じで、大きさが等しい','向きが反対で、大きさが異なる','別々の直線上で、大きさが等しい'],'机の上の本にはたらく重力と垂直抗力',4],
+['理科','5％の食塩水200gに食塩を何g加えると10％になる？',['約11.1g','10g','20g','5g'],'食塩の質量と水溶液の質量の両方が増える',4],
+['理科','ガスバーナーで青い炎にするとき、最後に調節するのは？',['空気調節ネジ','ガス調節ネジ','元栓','ガスの長さ'],'先にガスの量を決めてから空気を入れる',4],
+['社会','アジア州で、近年世界で最も人口が多くなった国は？',['インド','中国','インドネシア','パキスタン'],'2023年に中国を上回ったと推計された',1],
+['社会','ヨーロッパ州の多くの国が使っている共通通貨は？',['ユーロ','ドル','ポンド','円'],'EU加盟国の多くで使われる',1],
+['社会','アフリカ大陸を流れる世界最長級の川は？',['ナイル川','アマゾン川','ガンジス川','ライン川'],'エジプトを流れる',1],
+['社会','オセアニア州で、最も面積が大きい国は？',['オーストラリア','ニュージーランド','パプアニューギニア','フィジー'],'大陸全体が1つの国',1],
+['社会','アフリカ北部に広がる、世界最大級の砂漠は？',['サハラ砂漠','ゴビ砂漠','アラビア砂漠','タクラマカン砂漠'],'アフリカ大陸の北部',1],
+['社会','アジアで、夏は海から大陸へ、冬は大陸から海へ吹く風は？',['季節風（モンスーン）','偏西風','貿易風','ジェット気流'],'稲作に必要な雨をもたらす',1],
+['社会','ヨーロッパの国々が経済・政治で協力する組織は？',['EU','ASEAN','AU','APEC'],'ヨーロッパ連合',2],
+['社会','東南アジアの国々が経済や政治で協力する組織は？',['ASEAN','EU','AU','OPEC'],'「アセアン」と読む',2],
+['社会','アフリカの国々が協力するために作った組織は？',['AU（アフリカ連合）','EU','ASEAN','NAFTA'],'African Union',2],
+['社会','中国の沿海部につくられた、外国企業を受け入れる地域は？',['経済特区','自治区','租界','移民区'],'シェンチェンなどに設けられた',2],
+['社会','ニュージーランドの先住民は？',['マオリ','アボリジニ','イヌイット','アイヌ'],'ラグビーの試合前の踊り「ハカ」で有名',2],
+['社会','オーストラリアの先住民は？',['アボリジニ','マオリ','イヌイット','アイヌ'],'ウルル（エアーズロック）を聖地とする人々',2],
+['社会','世界の三大宗教のうち、ヨーロッパで最も信者が多いのは？',['キリスト教','イスラム教','仏教','ヒンドゥー教'],'教会が多い',2],
+['社会','特定の農産物や鉱産資源の輸出にたよる経済を何という？',['モノカルチャー経済','自給自足経済','計画経済','混合経済'],'アフリカのカカオ豆・原油など',3],
+['社会','北大西洋海流と偏西風の影響で、高緯度でも温暖なヨーロッパ西部の気候は？',['西岸海洋性気候','地中海性気候','ツンドラ気候','砂漠気候'],'イギリスやフランスの気候',3],
+['社会','夏に乾燥する地中海沿岸で、さかんに栽培される作物は？',['オリーブ','ココヤシ','天然ゴム','カカオ'],'地中海式農業',3],
+['社会','インドで、ソフトウェア産業が発達し「インドのシリコンバレー」とよばれる都市は？',['ベンガルール','ムンバイ','ニューデリー','コルカタ'],'南部にある都市',3],
+['社会','オーストラリアが日本に多く輸出している資源は？',['石炭と鉄鉱石','コーヒー豆','カカオ豆','綿花'],'東部・西部の鉱山で産出',3],
+['社会','アジアで、イスラム教徒が最も多い国は？',['インドネシア','インド','サウジアラビア','日本'],'東南アジアの島国',3],
+['社会','アフリカで最も人口が多い国は？',['ナイジェリア','エジプト','南アフリカ共和国','エチオピア'],'西アフリカにある',3],
+['社会','アフリカ南部で、レアメタル・金・ダイヤモンドなどの鉱産資源が豊富な国は？',['南アフリカ共和国','エジプト','ケニア','モロッコ'],'アパルトヘイトが行われていた国',3],
+['社会','ヨーロッパ州の国で、EUを離脱し、ユーロを使っていない国は？',['イギリス','ドイツ','フランス','イタリア'],'通貨はポンド',3],
+['社会','アフリカ州の国境線に直線が多い理由は？',['植民地支配のときにヨーロッパ諸国が引いた境界が基になったから','気候区分に沿って決めたから','古代王国の領土をそのまま使ったから','川や山脈に沿って決めたから'],'1800年代の分割',4],
+['社会','アジアNIEs（新興工業経済地域）に含まれない国・地域は？',['インドネシア','韓国','シンガポール','台湾'],'韓国・台湾・ホンコン・シンガポール',4],
+['社会','かつて「一人っ子政策」を行っていた国は？',['中国','インド','日本','韓国'],'2015年に廃止された',4],
+['社会','かつて有色人種の移民を制限していた「白豪主義」をやめ、多文化社会をめざす国は？',['オーストラリア','ニュージーランド','フィジー','パラオ'],'オセアニアの大陸の国',4]
+];
+const BANK=Q.concat(Q2).filter(x=>x[0]==='英語'||x[0]==='国語').concat(QN);let used={};
+function pickQ(){const t=p.lv<=12?1:p.lv<=25?2:p.lv<=38?3:4;
+const r=Math.random(),sj=r<.35?'数学':r<.6?'理科':r<.85?'社会':r<.93?'英語':'国語';
+if(sj==='数学')return gen(Math.max(1,t-(Math.random()<.4?1:0)));
+if(sj==='理科'&&Math.random()<.5)return gSci(t);
+const B=BANK.filter(x=>x[0]===sj);
+const ok=x=>{const v=x[4]||1;return v<=t&&v>=Math.max(1,t-2)};
+let c=B.filter(x=>ok(x)&&!used[x[1]]);
+if(!c.length){B.forEach(x=>{if(ok(x))delete used[x[1]]});c=B.filter(ok);if(!c.length)c=B}
+const q=c[R(0,c.length-1)];used[q[1]]=1;return q}
 let p,deck,cur,ch,off,hinted,done,over,say;
 const $=id=>document.getElementById(id);
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function maxHp(){return 50+(p.lv-1)*6}
 function maxMp(){return 8+(p.lv-1)*2}
 function dmg(){return Math.max(4,14-p.a*2+Math.floor(p.lv/3))}
-function start(){p={lv:1,hp:50,mp:8,w:0,a:0,herb:1,water:0};deck=[];over=false;next()}
+function churchSVG(){
+return `<svg viewBox='0 0 320 230' style='width:100%;height:auto;display:block;border-radius:6px' role='img' aria-label='教会で祈る玲奈'><defs><linearGradient id='gw' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#7b5cff'/><stop offset='.5' stop-color='#4aa3ff'/><stop offset='1' stop-color='#f2c75c'/></linearGradient><linearGradient id='ray' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#fff3b0' stop-opacity='.55'/><stop offset='1' stop-color='#fff3b0' stop-opacity='0'/></linearGradient></defs>`
++`<rect width='320' height='230' fill='#0e1030'/><circle cx='40' cy='30' r='1.5' fill='#fff'/><circle cx='280' cy='40' r='1.5' fill='#fff'/><circle cx='70' cy='80' r='1' fill='#fff'/><circle cx='255' cy='90' r='1' fill='#fff'/>`
++`<path d='M110 150 V60 Q110 14 160 14 Q210 14 210 60 V150Z' fill='url(#gw)' stroke='#8a6d3b' stroke-width='4'/><path d='M135 150 V70 M185 150 V70 M110 110 H210' stroke='#0e1030' stroke-width='2.5' fill='none'/><rect x='156' y='28' width='8' height='46' fill='#fff8e1'/><rect x='142' y='42' width='36' height='8' fill='#fff8e1'/>`
++`<path d='M122 150 L50 230 H270 L198 150Z' fill='url(#ray)'/><path d='M0 172 H320 V230 H0Z' fill='#3a2a22'/>`
++`<rect x='8' y='180' width='72' height='9' fill='#5a3d2e'/><rect x='240' y='180' width='72' height='9' fill='#5a3d2e'/><rect x='0' y='196' width='88' height='10' fill='#6b4a38'/><rect x='232' y='196' width='88' height='10' fill='#6b4a38'/>`
++`<rect x='126' y='150' width='68' height='24' fill='#f3e9d2'/><rect x='118' y='172' width='84' height='7' fill='#8a6d3b'/><rect x='132' y='136' width='6' height='14' fill='#fdf6e3'/><rect x='182' y='136' width='6' height='14' fill='#fdf6e3'/><ellipse class='sp' cx='135' cy='131' rx='3' ry='5' fill='#ffb347'/><ellipse class='sp' cx='185' cy='131' rx='3' ry='5' fill='#ffb347'/>`
++`<path d='M140 226 Q142 192 160 190 Q178 192 180 226Z' fill='#6b2a6b'/><path d='M149 184 Q149 168 160 168 Q171 168 171 184 Q171 198 168 204 L152 204 Q149 198 149 184Z' fill='#ff8fb8'/><circle cx='160' cy='184' r='9' fill='#ffe8d8'/><path d='M150 180 Q160 170 170 180 Q160 176 150 180Z' fill='#ff8fb8'/><path d='M142 174 L160 148 L178 174Z' fill='#8a3a8a'/><ellipse cx='160' cy='174' rx='21' ry='4' fill='#8a3a8a'/><ellipse cx='160' cy='206' rx='7' ry='5' fill='#ffe8d8'/></svg>`}
+function endScreen(){
+$('app').innerHTML=`<div class='title'>🏰 玲奈の魔法学院クイズ</div><div class='panel'>${churchSVG()}<p style='text-align:center;margin:10px 0 2px'>玲奈は力つきて、教会で祈りをささげている…</p><p class='stat' style='text-align:center;margin:0'>Lv ${p.lv} まで到達した</p></div><div class='panel'><p style='text-align:center;font-size:20px;margin:4px 0 10px'>再挑戦する？</p><button class='big' id='retry'>再挑戦する</button><button class='big' id='quit' style='background:#3a3470;color:var(--text)'>やめる</button></div>`;
+$('retry').onclick=start;$('quit').onclick=quitScreen}
+function quitScreen(){
+$('app').innerHTML=`<div class='title'>🏰 玲奈の魔法学院クイズ</div><div class='panel' style='text-align:center'><div style='font-size:48px'>🌙</div><p>ここまでよくがんばったね！<br>またいつでも冒険に戻ってきてね。</p><p class='stat'>最高到達：Lv ${p.lv}</p><button class='big' id='again'>もう一度あそぶ</button></div>`;
+$('again').onclick=start}
+function clearScreen(){
+const d=new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric'});
+$('app').innerHTML=`<div class='title'>🏰 玲奈の魔法学院クイズ</div><div style='background:#fff8e1;color:#3b2a14;border:6px double #b8860b;border-radius:4px;padding:20px 14px;text-align:center;font-family:serif'><div style='font-size:30px' class='sp'>🏆</div><h1 style='font-size:30px;letter-spacing:.5em;margin:6px 0 14px;color:#8a5a00'>表彰状</h1><p style='font-size:22px;margin:0 0 14px'>玲奈 殿</p><p style='font-size:15px;line-height:1.9;margin:0'>あなたは魔法学院クイズの<br>全レベルを見事に突破し、<br>魔法学院を卒業しました。<br>その輝かしい成績をたたえ、<br>ここに表彰します。</p><p style='font-size:27px;font-weight:700;color:#c0392b;margin:18px 0'>天才過ぎて草！！！</p><p style='font-size:14px;margin:0'>${d}<br>魔法学院 校長 🦉</p></div><button class='big' id='again'>もう一度あそぶ</button>`;
+$('again').onclick=start}
+const POOL=[
+{k:'boy',n:'リオ',t:'見習い魔法使いのリオ',l:'ぼくの問題、解けるかな？',w:'やられた〜！次はまけないぞ！',x:'へへっ、まだまだだね！',sk:'#ffe3d0',h:'#b5651d',e:'#4a8a3a',r:'#2a2438',s:'#e8743b'},
+{k:'girl',n:'ミルフィ',t:'数式まほう好きのミルフィ',l:'わたしの問題、解けるかな？',w:'やられちゃった〜！また遊ぼうね♪',x:'ふふっ、まだまだだよ〜♪',sk:'#ffe8d8',h:'#ff8fb8',e:'#c2338a',r:'#2a2438',s:'#8a3a8a',hat:'#4a2a6a'},
+{k:'curl',n:'ココア',t:'本が大好きなココア',l:'この問題、ちゃんと考えてね！',w:'すごい！あなた、本当に賢いのね。',x:'ざんねん！もう一度よく読んで！',sk:'#f4cfae',h:'#8a5a3a',e:'#6a4a2a',r:'#2a2438',s:'#4a8a6a'},
+{k:'boy',n:'ジーク',t:'気取り屋のジーク',l:'ふん、きみに解けるかな？',w:'くっ…やるじゃないか！',x:'ほらね、言ったとおりだ。',sk:'#ffe8da',h:'#c9c0ff',e:'#3a6ad6',r:'#2a2438',s:'#3a7a5a'},
+{k:'man',n:'ホーホー先生',t:'ふくろう先生',l:'ほっほっ、この問題はどうじゃ？',w:'ほっほっ、見事じゃ！',x:'ほっほっ、もう少しじゃのう。',sk:'#f6d7bf',h:'#f4f4f4',e:'#3a6a9a',r:'#3a3a8a',s:'#f2c75c',hat:'#4a2a8a',big:1},
+{k:'woman',n:'マドレーヌ先生',t:'きびしいマドレーヌ先生',l:'さあ、よく考えなさい。',w:'よくできました。合格です。',x:'おや、復習が必要ですよ。',sk:'#f2d3bb',h:'#b8b8c4',e:'#3a7a4a',r:'#1f3a2e',s:'#8a1f2f',hat:'#1f3a2e',big:1},
+{k:'demon',n:'デビ',t:'いたずら小悪魔のデビ',l:'ケケッ、解けるかな〜？',w:'うわ〜ん、まけた〜！',x:'ケケッ、いたずら成功〜！',sk:'#e8809a',h:'#5a2a6a',e:'#ffd23f',r:'#3a1f4a',s:'#d83a5a',ac:'#8a2a5e'},
+{k:'goblin',n:'ゴブ吉',t:'金貨が大好きなゴブ吉',l:'ギヒヒ、この問題はむずかしいぞ！',w:'ギャー！金貨をやるから許して〜！',x:'ギヒヒ、まちがえたな！',sk:'#8fc46a',h:'#6a8a4a',e:'#ffd23f',r:'#4a3a22',s:'#c9a227'}];
+let who=POOL[0];
+function pickWho(){let w;do{w=POOL[R(0,POOL.length-1)]}while(w===who);return who=w}
+const CH=new Proxy({},{get:()=>who});
+function chibi(c,hp,cast){
+const o='#3a2a2a',k=c.k,S=`stroke='${o}' stroke-width='2'`,T=`stroke='${o}' stroke-width='1.5'`;
+const E=x=>hp?`<path d='M${x-7} 78 Q${x} 68 ${x+7} 78' stroke='${o}' stroke-width='3' fill='none' stroke-linecap='round'/>`:`<g class='bl'><ellipse cx='${x}' cy='76' rx='6' ry='8' fill='${c.e}' ${T}/><ellipse cx='${x}' cy='77' rx='${k==='goblin'?1.6:3.4}' ry='5.5' fill='#1a1020'/><circle cx='${x+2.5}' cy='72.5' r='2.4' fill='#fff'/></g>`;
+let b='',f='',m='';
+if(k==='demon')b+=`<path d='M60 130 Q10 100 8 140 Q26 128 30 150 Q40 136 56 150Z M100 130 Q150 100 152 140 Q134 128 130 150 Q120 136 104 150Z' fill='${c.ac}' ${S}/><path d='M104 166 Q136 172 134 148' stroke='${c.ac}' stroke-width='4' fill='none' stroke-linecap='round'/><path d='M134 138 L128 150 H140Z' fill='${c.ac}'/>`;
+if(k==='girl')b+=`<g class='hr'><path d='M38 74 Q34 28 80 28 Q126 28 122 74 L124 108 Q112 104 110 90 L50 90 Q48 104 36 108Z' fill='${c.h}' ${S}/></g>`;
+if(k==='curl')b+=`<g class='hr' fill='${c.h}' ${S}><circle cx='36' cy='76' r='15'/><circle cx='34' cy='100' r='14'/><circle cx='124' cy='76' r='15'/><circle cx='126' cy='100' r='14'/><circle cx='80' cy='44' r='36'/></g>`;
+if(k==='man')b+=`<path d='M42 64 Q30 90 40 122 Q54 110 52 84Z M118 64 Q130 90 120 122 Q106 110 108 84Z' fill='#f4f4f4' ${T}/>`;
+if(k==='boy')f=`<path d='M42 66 Q40 32 80 32 Q120 32 118 66 Q108 52 98 54 L88 64 L80 50 L70 64 L62 54 Q50 52 42 66Z' fill='${c.h}' ${S}/>`;
+if(k==='girl'||k==='curl')f=`<path d='M42 66 Q44 34 80 34 Q116 34 118 66 Q100 46 80 58 Q60 46 42 66Z' fill='${c.h}' ${S}/>`;
+if(k==='woman')f=`<path d='M44 62 Q46 42 80 42 Q114 42 116 62 Q100 54 80 62 Q60 54 44 62Z' fill='${c.h}' ${S}/>`;
+if(k==='demon')f=`<path d='M42 64 Q36 34 56 38 Q60 26 74 36 Q86 24 96 38 Q114 30 118 64 Q104 48 80 56 Q58 48 42 64Z' fill='${c.h}' ${S}/><path d='M52 44 Q40 22 34 16 Q44 40 62 46Z M108 44 Q120 22 126 16 Q116 40 98 46Z' fill='#5a1020' ${S}/>`;
+const ears=k==='goblin'?`<path d='M44 72 L8 50 L40 90Z M116 72 L152 50 L120 90Z' fill='${c.sk}' ${S}/>`:`<circle cx='42' cy='78' r='6' fill='${c.sk}' ${T}/><circle cx='118' cy='78' r='6' fill='${c.sk}' ${T}/>`;
+if(k==='goblin')m=`<ellipse cx='80' cy='83' rx='7' ry='6' fill='#79ad57' ${T}/><path d='M62 90 Q80 106 98 90 Q80 96 62 90Z' fill='#5a1a1a' ${T}/><path d='M68 91 L72 98 L76 92Z M84 92 L88 98 L92 91Z' fill='#fff'/>`;
+else if(k==='man')m=`<path d='M50 90 Q54 140 80 148 Q106 140 110 90 Q96 104 80 100 Q64 104 50 90Z' fill='#f4f4f4' ${S}/><path d='M62 90 Q72 82 80 90 Q88 82 98 90 Q88 98 80 94 Q72 98 62 90Z' fill='#fff' ${T}/>`;
+else m=(hp?`<path d='M72 88 Q80 101 88 88Z' fill='#d8505a' ${T}/>`:`<path d='M74 88 Q80 94 86 88' ${S} fill='none' stroke-linecap='round'/>`)+(k==='demon'?`<path d='M73 88 L75 94 L77 88Z M83 88 L85 94 L87 88Z' fill='#fff'/>`:'');
+if(k==='man'||k==='woman')m+=`<path d='M54 61 Q64 55 74 61 M86 61 Q96 55 106 61' stroke='${k==='man'?'#fff':c.h}' stroke-width='5' stroke-linecap='round' fill='none'/>`;
+if(k==='woman')m+=`<rect x='52' y='66' width='24' height='20' rx='5' fill='none' stroke='#8a6d3b' stroke-width='2.5'/><rect x='84' y='66' width='24' height='20' rx='5' fill='none' stroke='#8a6d3b' stroke-width='2.5'/><path d='M76 74 H84' stroke='#8a6d3b' stroke-width='2.5'/>`;
+const hat=c.hat?`<ellipse cx='80' cy='40' rx='${c.big?62:50}' ry='11' fill='${c.hat}' ${S}/><path d='${c.big?'M40 38 Q62 -2 104 -22 Q90 8 120 38Z':'M48 38 Q64 2 100 -8 Q88 12 112 38Z'}' fill='${c.hat}' ${S}/><path d='M50 36 Q80 48 110 36 L110 31 Q80 43 50 31Z' fill='#f2c75c'/>`:'';
+return `<svg class='${hp?'happy':cast?'cast':''}' viewBox='0 -26 160 226' role='img' aria-label='${c.n}'><ellipse cx='80' cy='192' rx='42' ry='5' fill='#0008'/><g class='g'>${b}`
++`<rect x='62' y='166' width='12' height='18' rx='4' fill='#2a2438'/><rect x='86' y='166' width='12' height='18' rx='4' fill='#2a2438'/><ellipse cx='67' cy='186' rx='9' ry='5' fill='#3b2a22'/><ellipse cx='93' cy='186' rx='9' ry='5' fill='#3b2a22'/>`
++`<path d='M46 176 Q46 124 80 120 Q114 124 114 176Z' fill='${c.r}' ${S}/><path d='M80 126 V174' stroke='#0006' stroke-width='2'/>`
++`<path d='M60 124 Q80 136 100 124 L100 134 Q80 146 60 134Z' fill='${c.s}' ${T}/><rect x='88' y='132' width='10' height='26' rx='3' fill='${c.s}' ${T}/><rect x='88' y='140' width='10' height='4' fill='#f2c75c'/><rect x='88' y='150' width='10' height='4' fill='#f2c75c'/>`
++`<ellipse cx='50' cy='148' rx='8' ry='13' fill='${c.r}' ${S}/><circle cx='48' cy='160' r='6' fill='${c.sk}' ${T}/><ellipse cx='110' cy='146' rx='8' ry='13' fill='${c.r}' ${S}/>`
++`<g class='wd'><circle cx='114' cy='158' r='6' fill='${c.sk}' ${T}/><line x1='114' y1='158' x2='134' y2='128' stroke='#6b4a2b' stroke-width='3.5' stroke-linecap='round'/><path class='sp' d='M134 118 L136 124 L142 126 L136 128 L134 134 L132 128 L126 126 L132 124Z' fill='#fff3b0'/></g>`
++`<ellipse cx='80' cy='70' rx='38' ry='34' fill='${c.sk}' ${S}/>${ears}${E(64)}${E(96)}`
++(k==='goblin'?'':`<ellipse cx='54' cy='88' rx='6' ry='3.5' fill='#ff9aa8' opacity='.55'/><ellipse cx='106' cy='88' rx='6' ry='3.5' fill='#ff9aa8' opacity='.55'/>`)
++`${m}${f}${hat}</g></svg>`}
+function start(){p={lv:1,hp:50,mp:8,w:0,a:0,herb:1,water:0};deck=[];used={};over=false;next()}
 function next(){
-  if(!deck.length)deck=shuffle(Q);
-  cur=deck.pop();
+  cur=pickQ();pickWho();
   ch=shuffle(cur[2].map((t,i)=>({t,ok:i===0})));
-  off={};hinted=false;done=false;say=CH[cur[0]].n+'「わたしの問題、解けるかな？」';
+  off={};hinted=false;done=false;say=who.n+'「'+who.l+'」';
   render('<span class="stat">'+CH[cur[0]].t+'があらわれた！</span>');
 }
 function render(m){
+  if(over)return endScreen();
+  if(p.lv>=GOAL)return clearScreen();
   const mh=maxHp(),mm=maxMp();
   let h='<div class="title">🏰 玲奈の魔法学院クイズ</div><div class="panel"><div class="row"><span class="lv">Lv '+p.lv+'</span><span class="stat">Lv '+GOAL+' で卒業</span></div>'
   +'<div class="stat">HP '+p.hp+' / '+mh+'</div><div class="bar hp"><i style="width:'+p.hp/mh*100+'%"></i></div>'
   +'<div class="stat" style="margin-top:6px">MP '+p.mp+' / '+mm+'</div><div class="bar mp"><i style="width:'+p.mp/mm*100+'%"></i></div>'
   +'<div class="eq">杖：'+WEAPON[p.w]+'　ローブ：'+ARMOR[p.a]+'</div></div>';
-  h+='<div class="panel"><div id="mon">'+girl2(CH[cur[0]],done,say.indexOf('ふふっ')==0)+'</div><div class="say">'+say+'</div><span class="subj">'+cur[0]+'</span><p id="q">'+cur[1]+'</p><div id="hint">'+(hinted?'💡 '+cur[3]:'')+'</div></div>';
+  h+='<div class="panel"><div id="mon">'+chibi(who,done,say===who.x)+'</div><div class="say">'+say+'</div><span class="subj">'+cur[0]+'</span><p id="q">'+cur[1]+'</p><div id="hint">'+(hinted?'💡 '+cur[3]:'')+'</div></div>';
   if(over){
     h+='<div class="panel"><div id="msg" class="bad">HPがなくなった…。Lv '+p.lv+' までたどりついた！</div><button class="big" id="retry">もういちど挑戦</button></div>';
   }else if(p.lv>=GOAL){
@@ -145,9 +363,9 @@ function render(m){
 }
 function pick(i){
   if(ch[i].ok){
-    p.lv++;done=true;say='やられちゃった〜！また遊ぼうね♪';
+    p.lv++;done=true;say=who.w;
     const old=maxMp();
-    p.hp=Math.min(maxHp(),p.hp+10);
+    p.hp=Math.min(maxHp(),p.hp+8+p.lv);
     p.mp=Math.min(maxMp(),p.mp+1+p.w+2);
     let m='<div class="ok">せいかい！'+CH[cur[0]].n+'となかよくなった！<br>レベルが '+p.lv+' に上がった！</div><div class="stat">正解：'+ch[i].t+'</div>';
     const r=Math.random();
@@ -157,7 +375,7 @@ function pick(i){
     else if(r<.9){p.water++;m+='<div style="color:var(--gold)">🌙 月のしずくを手に入れた！</div>'}
     render(m);
   }else{
-    off[i]=1;say='ふふっ、まだまだだよ〜♪';
+    off[i]=1;say=who.x;
     const d=dmg();p.hp=Math.max(0,p.hp-d);
     if(p.hp<=0){over=true;render('');}
     else{render('<span class="bad">まちがい！'+CH[cur[0]].n+'のいたずら魔法で '+d+' ダメージ！</span>')}
